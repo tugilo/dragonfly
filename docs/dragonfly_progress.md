@@ -8,7 +8,8 @@
 
 | 日付 | Phase / 内容 |
 |------|----------------|
-| 2026-12-17 16:58 JST | **Phase 326（実装中）:** 設定画面の AI API キー再保存が本番で 500。復号不能な encrypted 値が Eloquent dirty 判定で落ちるのが原因。`replaceEncryptedAttribute` で AI/Zoom 双方を修正。627 tests / build 成功。本番反映は未。 |
+| 2026-12-17 16:59 JST | **Phase 326 → develop:** 復号不能 AI/Zoom Secret の再保存 500 を修正（`replaceEncryptedAttribute`）。merge `9e72a4d0925e02fbc602b0a052ca43533df54378`。627 tests passed。main は約5分後に反映予定。 |
+| 2026-12-17 16:58 JST | **Phase 326（実装）:** 設定画面の AI API キー再保存が本番で 500。復号不能な encrypted 値が Eloquent dirty 判定で落ちるのが原因。`replaceEncryptedAttribute` で AI/Zoom 双方を修正。627 tests / build 成功。 |
 | 2026-12-17 16:04 JST | **増本重孝さん `#243` ローカル再取込→本番:** 第5回 notes 3472字を再確認取込 → `db-export` → `db-push TARGET=prod`。本番 `#243` completed・chars=3472。backup `backups/prod_20261217_160403.sql`。 |
 | 2026-12-17 15:59 JST | **増本重孝さん 第5回1to1議事録→本番:** 2026-12-03 `#243`（ピタカット 2027-03-08・代理店リスト・12期役員・運営費）を校正・notes 取込し本番反映。backup `backups/prod_20261217_155921.sql`。 |
 | 2026-12-17 15:57 JST | **大竹絵理香さん 第3〜5回1to1議事録→本番:** 11/13 `#231`（BNI継続決断）、11/26 `#244`（MP画面共有・ネイル×コーチング）、12/14 `#238`（25,000円・開業届・融資・動線統合）を校正・notes 取込し本番反映。stage⇔本番一致。backup `backups/prod_20261217_155714.sql`。 |
