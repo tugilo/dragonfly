@@ -34,6 +34,21 @@ import {
 } from '@mui/material';
 import { religoFetch } from '../religoApiFetch';
 
+function normalizeMemberNameForMatch(value) {
+    if (!value) return '';
+    return String(value).trim().replace(/[\s　]+/g, '');
+}
+
+function memberMatchesQuery(member, rawQuery) {
+    const q = normalizeMemberNameForMatch(rawQuery);
+    if (q === '') return true;
+    const hay = `${member.name || ''} ${member.name_kana || ''}`;
+    const hayNorm = normalizeMemberNameForMatch(hay);
+    const hayLower = hay.toLowerCase();
+    const qLower = String(rawQuery).trim().toLowerCase();
+  return hayLower.includes(qLower) || hayNorm.includes(q) || (q.length >= 2 && hayNorm.startsWith(q));
+}
+
 const MEMBER_TYPE_CHOICES = [
     { id: 'guest', name: 'ゲスト（他チャプター/来訪・既定）' },
     { id: 'visitor', name: 'ビジター' },
@@ -69,12 +84,10 @@ function CounterpartPickerDialog({ open, row, members, workspaces, onClose, onPi
     }, [open, row]);
 
     const filtered = useMemo(() => {
-        const q = query.trim().toLowerCase();
+        const q = query.trim();
         const list = Array.isArray(members) ? members : [];
         if (q === '') return list.slice(0, 50);
-        return list
-            .filter((m) => `${m.name || ''} ${m.name_kana || ''}`.toLowerCase().includes(q))
-            .slice(0, 50);
+        return list.filter((m) => memberMatchesQuery(m, q)).slice(0, 50);
     }, [members, query]);
 
     const submitCreate = async (force) => {

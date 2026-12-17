@@ -21,6 +21,7 @@ final class ReferralSuggestionPayloadNormalizer
         'unclear',
         'subject_should_meet',
         'via_connector',
+        'via_referrer_to_member',
     ];
 
     private const MEETING_DIRECTIONS = [
@@ -44,6 +45,7 @@ final class ReferralSuggestionPayloadNormalizer
 
     /**
      * @param  Collection<int, int>  $validMemberIds
+     * @param  array<string, mixed>|null  $practiceContext  COMMON §0.9（subject_kind, referrer_member_id, allow_home_member_targets, peer_corpus_empty）
      * @return list<array<string, mixed>>
      */
     public function parseOneToOneSuggestions(
@@ -52,6 +54,7 @@ final class ReferralSuggestionPayloadNormalizer
         int $ownerMemberId,
         ?int $targetMemberId,
         bool $relationshipMode = false,
+        ?array $practiceContext = null,
     ): array {
         $items = $this->extractSuggestionsArray($rawJson);
         $out = [];
@@ -92,14 +95,48 @@ final class ReferralSuggestionPayloadNormalizer
                 if ($this->rejectInvalidViaConnector($fromId, $toId, $ownerMemberId) || $contactLabel === null) {
                     continue;
                 }
+                if ($this->rejectGuestReferrerAsConnector($practiceContext, $fromId)) {
+                    continue;
+                }
+                if ($this->rejectWeakViaConnectorWithoutCorpusSource($practiceContext, $sourceO2oId, $sourceMeetingId, $fromId)) {
+                    continue;
+                }
+            } elseif ($direction === 'via_referrer_to_member') {
+                $referrerId = $this->referrerMemberIdFromContext($practiceContext);
+                $toId = $this->filterId($item['suggested_to_member_id'] ?? null, $validMemberIds);
+                $fromId = $referrerId ?? $this->filterId($item['suggested_from_member_id'] ?? null, $validMemberIds);
+                $contactLabel = null;
+                $corpusSource = 'self';
+                if ($fromId === null || $toId === null || $fromId === $toId) {
+                    continue;
+                }
             } else {
                 $fromId = $this->filterId($item['suggested_from_member_id'] ?? null, $validMemberIds, [$ownerMemberId, $targetMemberId]);
                 $toId = $this->filterId($item['suggested_to_member_id'] ?? null, $validMemberIds);
                 $contactLabel = null;
                 $corpusSource = $corpusFromAi === 'member_network' ? 'member_network' : 'self';
+                $direction = $this->maybeNormalizeHomeMemberIntroDirection(
+                    $direction,
+                    $toId,
+                    $validMemberIds,
+                    $practiceContext,
+                );
+                if ($direction === 'via_referrer_to_member') {
+                    $referrerId = $this->referrerMemberIdFromContext($practiceContext);
+                    $fromId = $referrerId;
+                    $corpusSource = 'self';
+                    $contactLabel = null;
+                    if ($fromId === null || $toId === null || $fromId === $toId) {
+                        continue;
+                    }
+                }
             }
 
-            if ($this->rejectSameChapterMemberReferral($direction, $toId, $fromId, $validMemberIds, $ownerMemberId, $targetMemberId, null)) {
+            if ($this->rejectReferrerAsIntroductionTarget($practiceContext, $direction, $toId, $fromId)) {
+                continue;
+            }
+
+            if ($this->rejectSameChapterMemberReferral($direction, $toId, $fromId, $validMemberIds, $ownerMemberId, $targetMemberId, null, $practiceContext)) {
                 continue;
             }
 
@@ -255,9 +292,26 @@ final class ReferralSuggestionPayloadNormalizer
         int $requesterMemberId,
         ?int $o2oTargetMemberId,
         ?int $meetingSubjectMemberId,
+        ?array $practiceContext = null,
     ): bool {
         if ($direction === 'subject_should_meet') {
             return true;
+        }
+
+        $allowHome = (bool) ($practiceContext['allow_home_member_targets'] ?? false);
+
+        if ($allowHome && in_array($direction, ['via_referrer_to_member', 'owner_to_target', 'target_to_owner', 'mutual', 'unclear'], true)) {
+            if ($toId === null || ! $validMemberIds->contains($toId)) {
+                return false;
+            }
+            if ($toId === $requesterMemberId) {
+                return true;
+            }
+            if ($o2oTargetMemberId !== null && $validMemberIds->contains($o2oTargetMemberId) && $toId === $o2oTargetMemberId) {
+                return true;
+            }
+
+            return false;
         }
 
         if ($toId === null || ! $validMemberIds->contains($toId)) {
@@ -277,6 +331,112 @@ final class ReferralSuggestionPayloadNormalizer
         }
 
         return true;
+    }
+
+    /**
+     * @param  array<string, mixed>|null  $practiceContext
+     */
+    private function rejectReferrerAsIntroductionTarget(
+        ?array $practiceContext,
+        string $direction,
+        ?int $toId,
+        ?int $fromId,
+    ): bool {
+        $referrerId = $this->referrerMemberIdFromContext($practiceContext);
+        if ($referrerId === null) {
+            return false;
+        }
+        if ($direction === 'via_referrer_to_member' && $fromId === $referrerId) {
+            return false;
+        }
+        if ($toId !== null && $toId === $referrerId && $direction !== 'via_referrer_to_member') {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * @param  array<string, mixed>|null  $practiceContext
+     */
+    private function rejectGuestReferrerAsConnector(?array $practiceContext, ?int $connectorId): bool
+    {
+        if ($practiceContext === null) {
+            return false;
+        }
+        $kind = (string) ($practiceContext['subject_kind'] ?? '');
+        $referrerId = $this->referrerMemberIdFromContext($practiceContext);
+        if ($kind !== ReferralOneToOneSubjectContext::KIND_GUEST_OR_VISITOR || $referrerId === null) {
+            return false;
+        }
+
+        return $connectorId !== null && $connectorId === $referrerId;
+    }
+
+    /**
+     * @param  array<string, mixed>|null  $practiceContext
+     */
+    private function rejectWeakViaConnectorWithoutCorpusSource(
+        ?array $practiceContext,
+        ?int $sourceO2oId,
+        ?int $sourceMeetingId,
+        ?int $connectorId,
+    ): bool {
+        if ($practiceContext === null || ! ($practiceContext['peer_corpus_empty'] ?? false)) {
+            return false;
+        }
+        $kind = (string) ($practiceContext['subject_kind'] ?? '');
+        $referrerId = $this->referrerMemberIdFromContext($practiceContext);
+        if ($kind !== ReferralOneToOneSubjectContext::KIND_GUEST_OR_VISITOR || $referrerId === null) {
+            return false;
+        }
+        if ($connectorId === null || $connectorId !== $referrerId) {
+            return false;
+        }
+        $hasSource = ($sourceO2oId !== null && $sourceO2oId > 0)
+            || ($sourceMeetingId !== null && $sourceMeetingId > 0);
+
+        return ! $hasSource;
+    }
+
+    /**
+     * @param  Collection<int, int>  $validMemberIds
+     * @param  array<string, mixed>|null  $practiceContext
+     */
+    private function maybeNormalizeHomeMemberIntroDirection(
+        string $direction,
+        ?int $toId,
+        Collection $validMemberIds,
+        ?array $practiceContext,
+    ): string {
+        if (! (bool) ($practiceContext['allow_home_member_targets'] ?? false)) {
+            return $direction;
+        }
+        if ($toId === null || ! $validMemberIds->contains($toId)) {
+            return $direction;
+        }
+        $referrerId = $this->referrerMemberIdFromContext($practiceContext);
+        if ($referrerId === null) {
+            return $direction;
+        }
+        if (! in_array($direction, ['owner_to_target', 'unclear', 'via_referrer_to_member'], true)) {
+            return $direction;
+        }
+
+        return 'via_referrer_to_member';
+    }
+
+    /**
+     * @param  array<string, mixed>|null  $practiceContext
+     */
+    private function referrerMemberIdFromContext(?array $practiceContext): ?int
+    {
+        if ($practiceContext === null) {
+            return null;
+        }
+        $id = $practiceContext['referrer_member_id'] ?? null;
+
+        return $id !== null ? (int) $id : null;
     }
 
     private function rejectInvalidViaConnector(?int $fromId, ?int $toId, int $ownerMemberId): bool
