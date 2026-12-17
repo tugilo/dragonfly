@@ -8,7 +8,8 @@
 
 | 日付 | Phase / 内容 |
 |------|----------------|
-| 2026-12-17 17:22 JST | **Phase 327（docs・作業中）:** リファーラル提案を次廣さんの実践に合わせて SSOT 改定。COMMON §0.9（他チャプター→自章 1+／ゲスト→紹介者経由／紹介者除外）。Fit&Gap・SPEC-015 §3.4。実装は後続 Phase 328 案。 |
+| 2026-12-17 17:24 JST | **Phase 327 → develop:** リファーラル提案 SSOT を実践ルールに改定（COMMON §0.9・SPEC-015 §3.4・Fit&Gap）。merge `94234e926cf180386075816d45923c0774c637f8`。main は約5分後。実装は Phase 328 案。 |
+| 2026-12-17 17:22 JST | **Phase 327（docs）:** リファーラル提案を次廣さんの実践に合わせて SSOT 改定。COMMON §0.9（他チャプター→自章 1+／ゲスト→紹介者経由／紹介者除外）。Fit&Gap・SPEC-015 §3.4。 |
 | 2026-12-17 16:59 JST | **Phase 326 → develop:** 復号不能 AI/Zoom Secret の再保存 500 を修正（`replaceEncryptedAttribute`）。merge `9e72a4d0925e02fbc602b0a052ca43533df54378`。627 tests passed。main は約5分後に反映予定。 |
 | 2026-12-17 16:58 JST | **Phase 326（実装）:** 設定画面の AI API キー再保存が本番で 500。復号不能な encrypted 値が Eloquent dirty 判定で落ちるのが原因。`replaceEncryptedAttribute` で AI/Zoom 双方を修正。627 tests / build 成功。 |
 | 2026-12-17 16:04 JST | **増本重孝さん `#243` ローカル再取込→本番:** 第5回 notes 3472字を再確認取込 → `db-export` → `db-push TARGET=prod`。本番 `#243` completed・chars=3472。backup `backups/prod_20261217_160403.sql`。 |

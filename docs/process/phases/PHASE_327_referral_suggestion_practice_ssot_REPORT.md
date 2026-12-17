@@ -1,8 +1,8 @@
 # Phase 327 REPORT — リファーラル提案を実践ルールに合わせて SSOT 改定
 
 - **Phase Type:** docs
-- **Date:** 2026-12-17 17:22 JST
-- **Status:** 文書完了（merge はユーザー承認後）
+- **Date:** 2026-12-17 17:24 JST
+- **Status:** completed（develop merge 済）
 
 ## Summary
 
@@ -21,11 +21,38 @@
 - [x] SPEC-015 整合
 - [x] Fit&Gap
 - [x] INDEX / 進捗 / Registry
-- [ ] develop merge（承認後）
+- [x] develop merge
+- [ ] main 反映（develop push の約5分後）
 
-## Merge Evidence
+## 取り込み証跡（Merge Evidence）
 
-（merge 後に追記）
+```
+merge commit id: 94234e926cf180386075816d45923c0774c637f8
+source branch: feature/phase327-referral-suggestion-practice-ssot
+target branch: develop
+phase id: 327
+phase type: docs
+related ssot: SPEC-015 / REFERRAL_SUGGESTION_COMMON §0.9
+
+test command: （docs フェーズのためスキップ）
+test result: スキップ（docs）
+
+changed files:
+docs/02_specifications/SSOT_REGISTRY.md
+docs/INDEX.md
+docs/SSOT/FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md
+docs/SSOT/ONETOONE_REFERRAL_SUGGESTION_REQUIREMENTS.md
+docs/SSOT/REFERRAL_SUGGESTION_COMMON.md
+docs/dragonfly_progress.md
+docs/process/PHASE_REGISTRY.md
+docs/process/phases/PHASE_327_referral_suggestion_practice_ssot_PLAN.md
+docs/process/phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md
+docs/process/phases/PHASE_327_referral_suggestion_practice_ssot_WORKLOG.md
+
+scope check: OK
+ssot check: OK（UPDATE REQUIRED を本 Phase で実施）
+dod check: OK
+```
 
 ## 次
 

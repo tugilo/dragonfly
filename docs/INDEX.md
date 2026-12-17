@@ -1078,7 +1078,7 @@ Phase 別の詳細な PLAN / WORKLOG / REPORT を置く場合は docs/process/ �
 | [phases/PHASE_326_ai_credential_reencrypt_fix_REPORT.md](process/phases/PHASE_326_ai_credential_reencrypt_fix_REPORT.md) | Phase 326 REPORT。develop merge `9e72a4d0`。main は後続。 |
 | [phases/PHASE_327_referral_suggestion_practice_ssot_PLAN.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_PLAN.md) | Phase 327（docs）: リファーラル提案を実践ルールに合わせて SSOT 改定 PLAN。 |
 | [phases/PHASE_327_referral_suggestion_practice_ssot_WORKLOG.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_WORKLOG.md) | Phase 327 WORKLOG。 |
-| [phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md) | Phase 327 REPORT。 |
+| [phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md) | Phase 327 REPORT。develop merge `94234e92`。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_PLAN.md](process/phases/PHASE_323_onetoone_manual_registration_rule_PLAN.md) | Phase 323（docs・in_progress）: 1to1 の登録経路を Zoom 取込と手動登録の2つとし、ID の正を `one_to_ones.id` と明記。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_WORKLOG.md](process/phases/PHASE_323_onetoone_manual_registration_rule_WORKLOG.md) | Phase 323 WORKLOG（衝突しない仕組みの調査・ルール改訂の判断）。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_REPORT.md](process/phases/PHASE_323_onetoone_manual_registration_rule_REPORT.md) | Phase 323 REPORT（結果・ギャップ G1〜G6・Merge Evidence は commit 後）。 |
