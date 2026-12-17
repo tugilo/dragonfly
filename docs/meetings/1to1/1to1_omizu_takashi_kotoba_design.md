@@ -26,9 +26,9 @@ source_zoom: "https://us06web.zoom.us/j/82436681775?pwd=DKUF2fgKkaaj0ZLNieqxg8bj
 source_zoom_meeting_id: "82436681775"
 source_zoom_passcode: "595774"
 source_zoom_summary: "ユーザー提供の Zoom 文字起こし要約（2026-09-30 14:29 JST 受領）"
-religo_member_id: null
-religo_one_to_one_id: null
-religo_one_to_one_id_session1: null
+religo_member_id: 448
+religo_one_to_one_id: 207
+religo_one_to_one_id_session1: 207
 session1_status: completed
 counterparty_email: "omizu@kotoba-and-design.com"
 counterparty_phone: "090-3363-0702"
@@ -112,7 +112,7 @@ thank_you_status: draft_not_sent
 - 実施方法: Zoom（ID 82436681775）
 - 紹介者: 堀切 孝則（`members.id=299`）。向きは大水さん → 次廣
 - 相手: Abundance／入会 2026-09-04。次廣は DragonFly／3月入会（当日の自己説明）
-- `one_to_ones.id`: 未作成。新規行を作らない
+- **Religo 1to1 レコード:** `one_to_ones.id` = **207**（zoom・Zoom `82436681775` の保留中の取込候補を 2026-11-13 に登録。相手 `members.id=448`・guest・Abundance）
 - 状態: completed
 - 事前台本: Git 履歴（2026-09-30 12:53 JST）。当日は事業紹介が半々に近く、トレーニングとリファーラルの話が先に乗った
 

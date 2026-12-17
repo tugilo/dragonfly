@@ -3,7 +3,7 @@
 **目的:** Members 画面について、モック（SSOT）と実装 UI の差分を整理し、要件を一覧化する。  
 **参照:** [MEMBERS_REQUIREMENTS.md](MEMBERS_REQUIREMENTS.md)（要件 SSOT）、[FIT_AND_GAP_MOCK_VS_UI.md](FIT_AND_GAP_MOCK_VS_UI.md) §4、  
 **モック:** `www/public/mock/religo-admin-mock-v2.html`（#/members）  
-**比較:** モック http://localhost/mock/religo-admin-mock-v2.html#/members ／ 実装 http://localhost/admin#/members  
+**比較:** モック http://localhost:86/mock/religo-admin-mock-v2.html#/members ／ 実装 http://localhost:86/admin#/members  
 **作成日:** 2026-03-06
 
 ---
@@ -56,7 +56,7 @@
 ### 実装時の参照
 
 - モックの HTML/CSS: `www/public/mock/religo-admin-mock-v2.html` の `#pg-members`、`.stats`、`.fbar`、`.cgrid`、`.mcard`。
-- 比較用 URL: モック http://localhost/mock/religo-admin-mock-v2.html#/members ／ 実装 http://localhost/admin#/members 。
+- 比較用 URL: モック http://localhost:86/mock/religo-admin-mock-v2.html#/members ／ 実装 http://localhost:86/admin#/members 。
 
 ---
 
@@ -190,4 +190,4 @@
 - [MEMBERS_REQUIREMENTS.md](MEMBERS_REQUIREMENTS.md) — 要件 SSOT
 - [MEMBERS_REQUIREMENTS_REVIEW.md](MEMBERS_REQUIREMENTS_REVIEW.md) — 要件整理・推奨設計
 - [FIT_AND_GAP_MOCK_VS_UI.md](FIT_AND_GAP_MOCK_VS_UI.md) §4 — 管理画面全体の Members 差分
-- モック: http://localhost/mock/religo-admin-mock-v2.html → #/members
+- モック: http://localhost:86/mock/religo-admin-mock-v2.html → #/members

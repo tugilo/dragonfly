@@ -28,10 +28,10 @@ source_zoom: "https://us06web.zoom.us/j/89408542170?pwd=RojZ5a9flQCbPRxZ7LjzW81R
 source_zoom_meeting_id: "89408542170"
 source_zoom_passcode: "867230"
 counterparty_email: "teraokouta5@gmail.com"
-religo_member_id: null
-religo_one_to_one_id: null
-religo_one_to_one_id_session1: null
-session1_status: planned
+religo_member_id: 449
+religo_one_to_one_id: 206
+religo_one_to_one_id_session1: 206
+session1_status: completed
 thank_you_status: not_yet
 ---
 
@@ -228,7 +228,7 @@ thank_you_status: not_yet
 
 ## ■ 1to1履歴
 
-### 【第1回】2026-09-30（水）JST 15:00–16:00 — 予定
+### 【第1回】2026-09-30（水）JST 15:00–16:00 — 実施（Zoom で開催を確認・議事録は未記入）
 
 #### 基本情報
 
@@ -236,7 +236,7 @@ thank_you_status: not_yet
 - **実施方法:** Zoom `89408542170`
 - **参加者:** 寺尾 幸太、次廣 淳
 - **紹介:** 今西 俊明（`members.id=41`）
-- **Religo:** `one_to_ones` 行なし。新規行を作らない
+- **Religo 1to1 レコード:** `one_to_ones.id` = **206**（zoom・Zoom `89408542170` の保留中の取込候補を 2026-11-13 に登録。Zoom 側で実施済み。相手 `members.id=449`・guest・チャプター未登録）
 - **状態:** 実施前
 
 #### 話した内容（重要）

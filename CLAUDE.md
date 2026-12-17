@@ -72,5 +72,5 @@ docker compose -f infra/compose/docker-compose.yml --env-file project.env exec n
 
 ## UI 実装時
 
-- モック: http://localhost/mock/religo-admin-mock.html
+- モック: http://localhost:86/mock/religo-admin-mock.html
 - @docs/SSOT/MOCK_UI_VERIFICATION.md · @docs/SSOT/FIT_AND_GAP_MOCK_VS_UI.md

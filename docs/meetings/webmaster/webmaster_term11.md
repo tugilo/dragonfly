@@ -3,7 +3,7 @@ doc_type: webmaster_term_hub
 chapter: bni_dragonfly
 term_ja: "11期"
 created_jst: "2026-08-29 10:00 JST"
-updated_jst: "2026-10-24 10:39 JST"
+updated_jst: "2026-12-04 15:59 JST"
 audience: "11期 Webマスターチーム（次廣・梅澤・太田・軍司・竹村・米澤）"
 status: living
 religo_session_type: webmaster_meeting
@@ -23,7 +23,7 @@ religo_import: first_meeting_imported
 
 | 項目 | 状態 |
 |------|------|
-| メンバー | 次廣 淳（WM）／梅澤 朗広／太田 一誠／軍司 敦哉／竹村 裕司／米澤 侑桂。5名快諾済み |
+| メンバー | 次廣 淳（WM）／梅澤 朗広／太田 一誠／軍司 敦哉／竹村 裕司／米澤 侑桂。5名快諾済み。**太田さんは 2026-11-17 をもって退会。横山 大樹さんへの後任打診は見送り（11/16）。11/24 以降は5人で回す**（[打診](webmaster_term11_successor_yokoyama_20261116.md)） |
 | 役割 | **固定しない。ローテーション。** 誰かが休んでも定例会が回るよう、6人全員ができるようにする。第1回では今週の担当表は作らない。仕事の中身: [アジェンダ](webmaster_term11_meeting1_20260914_agenda.md) |
 | スライド送りの型 | 朝礼を含むパワポ **4つ**。各共有は **2人1組**。狙い: **切れても止まらない**／**Webマス自身がウィークリーとメインプレを聞く**。メインが共有＋送り、バックアップも同じページ。障害時はすぐ切替 |
 | 残す／やめる | **未決。** 棚卸しは出た。操作を覚えてから切る |
@@ -40,6 +40,10 @@ religo_import: first_meeting_imported
 | 10/6 前日ToDo | **未送信。** STは月曜12時。バイスは18時。スライドは18–21時に手分け。[ToDo](webmaster_term11_todo_20261005.md) |
 | Zoom アップデート案内 | **未送信。** Mac 7.2.2／Win 7.2.1。手順と変化。セキュリティ強化。[案内](webmaster_term11_zoom_update_20261020.md) |
 | BOR 作成講座（軍司さん） | **実施済。2026-10-20（火）21:00–22:00 JST。** 全員出席。米澤・竹村が実機操作。2回目 ON は再作成せず **交換**。朝礼ルームは **8:30 まで**（梅澤）。10/27 から複数担当。議事録: [webmaster_term11_bor_training_20261020.md](webmaster_term11_bor_training_20261020.md)。Religo `meetings.id` **49** |
+| 太田さん退会・後任 | **太田一誠さん 11/17 最終。** 横山大樹さんは見送り。**大倉拓朗さんを打診中**（未送信）。堅実・真面目。チームの「全員で支える」雰囲気ができてから誘う。[打診](webmaster_term11_invite_okura_20261201.md) |
+| 横山さん打診（記録） | 11/16 見送り。[記録](webmaster_term11_successor_yokoyama_20261116.md) |
+| 12/8 モメンタム | **未送信。** 進行はディレクター。Webマスは **BOR 作成のみ**（スライドなし）。担当名 TODO。[担当](webmaster_term11_roles_20261208.md) |
+| 11/17 担当表 | **確定・送信待ち。** BOR 米澤／竹村（軍司サポート）、朝礼 一誠（最終回）／次廣、1 梅澤／竹村、2 次廣／一誠、3 竹村／梅澤、補佐 軍司・一誠。軍司デビューは 11/24。[担当表](webmaster_term11_roles_20261117.md) |
 | 10/27 担当表 | **未送信。** BOR 米澤／軍司、朝礼 一誠／次廣、定例会1 梅澤／次廣、2 竹村／次廣、3 次廣／梅澤。[担当表](webmaster_term11_roles_20261027.md) |
 | LTST 報告・相談（10/20週） | **未送信。** 報告: スクショ確認／軍司さん BOR 講座（10/20 夜）／横串 MTG（広報・公式ページ）。相談: 2回目 BOR 前の各部屋感想を 2人固定。[報告](webmaster_term11_ltst_report_20261020.md) |
 
@@ -51,7 +55,9 @@ religo_import: first_meeting_imported
 |--------|----------|
 | 次廣 | 11期 Webマスター。音頭は取る。全部の正解は持たない |
 | 梅澤さん | Webマス経験者 |
-| 一誠くん | サポート |
+| 一誠くん | サポート。**2026-11-17 退会** |
+| 横山さん（大樹） | ARATAS・資金調達。2026-08-04 入会。次廣の大学の後輩。OCC サポート。11/16 の後任打診は見送り |
+| 大倉さん（拓朗） | **サポート候補。** 資金調達支援(ファクタリング)。10/22 に121済み。堅実・真面目。打診中 |
 | 軍司さん | BOR のエキスパート。教える人。係の固定先ではない |
 | 竹村さん | サポート |
 | 米澤さん | サポート |
@@ -161,6 +167,10 @@ religo_import: first_meeting_imported
 | LTST 報告・相談（10/20週） | [webmaster_term11_ltst_report_20261020.md](webmaster_term11_ltst_report_20261020.md) |
 | BOR 作成講座 議事録（10/20） | [webmaster_term11_bor_training_20261020.md](webmaster_term11_bor_training_20261020.md) |
 | 10/27 担当表 | [webmaster_term11_roles_20261027.md](webmaster_term11_roles_20261027.md) |
+| 11/17 担当表 | [webmaster_term11_roles_20261117.md](webmaster_term11_roles_20261117.md) |
+| 太田さん退会・横山さん打診（11/16） | [webmaster_term11_successor_yokoyama_20261116.md](webmaster_term11_successor_yokoyama_20261116.md) |
+| 大倉さんお声がけ（12/1） | [webmaster_term11_invite_okura_20261201.md](webmaster_term11_invite_okura_20261201.md) |
+| 12/8 モメンタム担当（BORのみ） | [webmaster_term11_roles_20261208.md](webmaster_term11_roles_20261208.md) |
 | 第1回アジェンダ（9/14・進行用） | [webmaster_term11_meeting1_20260914_agenda.md](webmaster_term11_meeting1_20260914_agenda.md) |
 | タスク表 | [webmaster_task_inventory_20260822.csv](webmaster_task_inventory_20260822.csv)／[説明](webmaster_task_inventory_20260822.md) |
 | 倉持棚卸し | [webmaster_handover_20260822.md](webmaster_handover_20260822.md) |
@@ -211,6 +221,10 @@ Markdown が正。Religo の DB は写し。パスワードは Religo にも載�
 
 | 日時 (JST) | 内容 |
 |------------|------|
+| 2026-12-04 15:59 | 12/8 モメンタム。Webマスは BOR のみ。担当名 TODO。未送信 |
+| 2026-12-01 17:08 | 大倉拓朗さんを Webマスサポートに打診（未送信）。堅実・真面目／全員で支える雰囲気 |
+| 2026-11-16 12:45 | 横山さん打診は見送り（OCC 注力・ビジホスを断った手前）。11/24 以降5人 |
+| 2026-11-16 09:56 | 太田一誠さん 11/17 退会。後任に横山大樹さんを打診（文面・手順）。未送信 |
 | 2026-10-24 10:39 | 10/27 担当表。BOR 米澤メイン／軍司サブ。スライドは一誠・梅澤・竹村・次廣。未送信 |
 | 2026-10-24 10:15 | BOR 作成講座（10/20 21–22時）の議事録。Religo `meetings.id` 49。引継ぎ資料 URL 追加 |
 | 2026-10-20 22:25 | LTST 報告・相談（10/20週）。BOR 講座実施、2回目 BOR 前の感想 2人固定を相談。未送信 |

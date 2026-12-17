@@ -9,7 +9,7 @@ description: Compare Religo admin UI against mock SSOT after UI changes in drago
 
 - 検証手順: `docs/SSOT/MOCK_UI_VERIFICATION.md`
 - 差分記録: `docs/SSOT/FIT_AND_GAP_MOCK_VS_UI.md`
-- モック URL: `http://localhost/mock/religo-admin-mock.html`
+- モック URL: `http://localhost:86/mock/religo-admin-mock.html`
 - 実体: `www/public/mock/religo-admin-mock.html`
 
 ## PLAN 必須記載

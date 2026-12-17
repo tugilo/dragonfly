@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>NE 11月トレーニング反映メモ — DragonFly 受講状況</title>
+<style>
+  @page { size: A4; margin: 12mm 11mm 12mm 11mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    color: #1f2933; font-size: 9.4pt; line-height: 1.5; background: #fff;
+  }
+  .page { max-width: 188mm; margin: 0 auto; }
+  @media screen {
+    body { background: #e8eef4; }
+    .page { background: #fff; padding: 12mm; margin: 8mm auto; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+  }
+
+  header { border-bottom: 3px solid #0f4c81; padding-bottom: 7pt; margin-bottom: 9pt; }
+  header .kicker { font-size: 8.5pt; color: #52606d; letter-spacing: .05em; }
+  header h1 { font-size: 15.5pt; margin: 2pt 0 3pt; color: #0f4c81; line-height: 1.35; }
+  header .meta { font-size: 8.3pt; color: #7b8794; }
+
+  .hero {
+    background: linear-gradient(135deg, #eef5fb 0%, #f7fafc 55%, #fff8ea 100%);
+    border: 1px solid #c5d6e8; border-radius: 10pt; padding: 10pt 12pt; margin: 0 0 10pt;
+  }
+  .hero .label { font-size: 8.3pt; font-weight: 700; color: #0f4c81; }
+  .hero p { margin: 3pt 0 0; font-size: 10.6pt; font-weight: 650; color: #243b53; line-height: 1.55; }
+  .hero .sub { margin-top: 5pt; font-size: 8.8pt; font-weight: 500; color: #486581; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 0 0 10pt;
+  }
+  .stat {
+    border: 1px solid #c5d6e8; border-radius: 8pt; padding: 7pt 8pt; text-align: center;
+    background: #f7fafc; page-break-inside: avoid;
+  }
+  .stat .n { font-size: 18pt; font-weight: 800; color: #0f4c81; line-height: 1.1; }
+  .stat .l { font-size: 7.8pt; color: #52606d; margin-top: 2pt; }
+
+  h2 {
+    font-size: 11.5pt; color: #0f4c81; margin: 11pt 0 5pt; padding-left: 7pt;
+    border-left: 5px solid #e0a13b; page-break-after: avoid;
+  }
+  p { margin: 0 0 5pt; }
+  ul { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin: 0 0 2.5pt; }
+
+  .two {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8pt; margin-bottom: 8pt;
+  }
+  .box {
+    border: 1px solid #cbd2d9; border-radius: 8pt; padding: 8pt 9pt; background: #fff;
+    page-break-inside: avoid;
+  }
+  .box h3 { margin: 0 0 4pt; font-size: 9.5pt; color: #0f4c81; }
+  table.summary { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  table.summary th, table.summary td { border-bottom: 1px solid #e4e7eb; padding: 3pt 2pt; text-align: left; }
+  table.summary .num { text-align: right; font-weight: 700; color: #0f4c81; }
+
+  .note {
+    background: #fff8ea; border: 1px solid #f0d9a8; border-radius: 8pt;
+    padding: 7pt 9pt; font-size: 8.5pt; color: #5c4a1f; margin: 0 0 9pt;
+  }
+
+  .cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7pt;
+  }
+  .card {
+    border: 1px solid #c5d6e8; border-radius: 9pt; padding: 7pt 8pt;
+    background: #fff; page-break-inside: avoid;
+  }
+  .card.count-5, .card.count-4 {
+    border-color: #e0a13b; background: linear-gradient(180deg, #fffaf0 0%, #fff 55%);
+  }
+  .card.count-3 {
+    border-color: #7eb6d9; background: linear-gradient(180deg, #f3f9fd 0%, #fff 60%);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6pt; }
+  .card h3 { margin: 0; font-size: 10.5pt; color: #0f4c81; }
+  .card .count {
+    font-size: 8pt; font-weight: 700; color: #fff; background: #0f4c81;
+    border-radius: 999pt; padding: 1pt 7pt; white-space: nowrap;
+  }
+  .card.count-5 .count, .card.count-4 .count { background: #b7791f; }
+  .badges { margin: 4pt 0 3pt; display: flex; flex-wrap: wrap; gap: 3pt; }
+  .badge {
+    font-size: 7pt; border-radius: 4pt; padding: 1pt 5pt; border: 1px solid #c5d6e8;
+    background: #f0f7fc; color: #334e68;
+  }
+  .badge.newer { background: #fff4df; border-color: #f0d9a8; color: #7b5e16; }
+  .card table { width: 100%; border-collapse: collapse; font-size: 7.8pt; }
+  .card th {
+    text-align: left; color: #7b8794; font-weight: 600; border-bottom: 1px solid #e4e7eb;
+    padding: 1pt 2pt 2pt; font-size: 7pt;
+  }
+  .card td { padding: 2pt 2pt; border-bottom: 1px solid #f0f2f5; vertical-align: middle; }
+  .card tr:last-child td { border-bottom: none; }
+  .card .train { color: #243b53; }
+  .card .old { color: #9aa5b1; white-space: nowrap; }
+  .card .arrow { color: #9aa5b1; width: 10pt; text-align: center; }
+  .card .new { color: #0f4c81; white-space: nowrap; }
+  .pill {
+    display: inline-block; font-size: 6.8pt; border-radius: 999pt; padding: 0 5pt;
+    white-space: nowrap;
+  }
+  .pill.fill { background: #e6f4ea; color: #1e7a46; }
+  .pill.newer { background: #fff4df; color: #8a6419; }
+
+  footer {
+    margin-top: 10pt; padding-top: 6pt; border-top: 1px solid #d9e2ec;
+    font-size: 7.8pt; color: #7b8794;
+  }
+  footer a { color: #0f4c81; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="kicker">BNI DragonFly ｜ トレーニング担当向けメモ</div>
+    <h1>NE 11月トレーニングデータの反映結果</h1>
+    <div class="meta">反映日: 2026-12-10 ｜ 元データ: NEリージョン トレーニング一覧（〜2026-11-30）｜ 作成: Religo / WM</div>
+  </header>
+
+  <div class="hero">
+    <div class="label">大竹さんへ</div>
+    <p>受講状況スプシを、NEの最新データで更新しました。ここにあるのは「誰が・どのトレーニングを・いつ受講したか」の更新一覧です。称賛や声かけの材料に使えるように、件数の多い人を先にまとめています。</p>
+    <div class="sub">ルール: 空欄は埋める ／ PDF側が新しい日付なら上書き ／ スプシに入っている未来の日付はそのまま残す（大竹さんの12月枠など含む）</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">40</div><div class="l">更新セル数</div></div>
+    <div class="stat"><div class="n">22</div><div class="l">対象メンバー</div></div>
+    <div class="stat"><div class="n">25</div><div class="l">新規反映（空→日付）</div></div>
+    <div class="stat"><div class="n">15</div><div class="l">日付の更新</div></div>
+  </div>
+
+  <h2>称賛・声かけの候補（更新3件以上）</h2>
+  <div class="note">
+    件数が多い＝この期間に複数のトレーニングを積み上げたサインです。特に佐藤 久さん・原田さん・倉持さんは、声をかける材料になります。
+  </div>
+  <ul>
+    <li><strong>佐藤 久</strong> — 5件（メンバーアクセラレーター、CDT、ベーシック、キースキルズ ウィークリー、キースキルズ リファーラル）</li><li><strong>原田 里織</strong> — 5件（メンバーアクセラレーター、CDT、キースキルズ ウィークリー、キースキルズ メイン、キースキルズ リファーラル）</li><li><strong>倉持 賢一</strong> — 4件（メンバーアクセラレーター、CDT、TLT、キースキルズ ウィークリー）</li><li><strong>松倉 健治</strong> — 3件（CDT、TLT、ベーシック）</li><li><strong>横山 大樹</strong> — 3件（TLT、キースキルズ 1to1、キースキルズ メイン）</li>
+  </ul>
+
+  <div class="two">
+    <div class="box">
+      <h3>トレーニング種別の件数</h3>
+      <table class="summary">
+        <thead><tr><th>トレーニング</th><th>件数</th></tr></thead>
+        <tbody><tr><td>TLT</td><td class="num">13</td></tr><tr><td>CDT</td><td class="num">7</td></tr><tr><td>メンバーアクセラレーター</td><td class="num">4</td></tr><tr><td>キースキルズ ウィークリー</td><td class="num">4</td></tr><tr><td>キースキルズ 1to1</td><td class="num">4</td></tr><tr><td>キースキルズ リファーラル</td><td class="num">3</td></tr><tr><td>ベーシック</td><td class="num">3</td></tr><tr><td>キースキルズ メイン</td><td class="num">2</td></tr></tbody>
+      </table>
+    </div>
+    <div class="box">
+      <h3>反映の見方</h3>
+      <ul>
+        <li><strong>新規反映</strong> … スプシが空で、NEデータで初めて日付が入った</li>
+        <li><strong>日付更新</strong> … 既存より新しい受講日に更新</li>
+        <li>未来の予定日は触っていない</li>
+        <li>バックアップタブあり<br><code>バックアップ_一覧_20261210_0043</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>更新された全員（22名 / 40件）</h2>
+  <div class="cards">
+    
+    <article class="card count-5">
+      <div class="card-head">
+        <h3>佐藤 久</h3>
+        <div class="count">5件</div>
+      </div>
+      <div class="badges"><span class="badge fill">メンバーアクセラレーター</span><span class="badge fill">CDT</span><span class="badge fill">ベーシック</span><span class="badge fill">キースキルズ ウィークリー</span><span class="badge fill">キースキルズ リファーラル</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">メンバーアクセラレーター</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/19</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">CDT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/02</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">ベーシック</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/27</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ ウィークリー</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/17</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ リファーラル</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/17</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-5">
+      <div class="card-head">
+        <h3>原田 里織</h3>
+        <div class="count">5件</div>
+      </div>
+      <div class="badges"><span class="badge newer">メンバーアクセラレーター</span><span class="badge newer">CDT</span><span class="badge newer">キースキルズ ウィークリー</span><span class="badge newer">キースキルズ メイン</span><span class="badge newer">キースキルズ リファーラル</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">メンバーアクセラレーター</td>
+          <td class="old">26/06/18</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/08</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr><tr>
+          <td class="train">CDT</td>
+          <td class="old">25/11/06</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/04</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ ウィークリー</td>
+          <td class="old">26/09/11</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/03</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ メイン</td>
+          <td class="old">26/06/04</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/03</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ リファーラル</td>
+          <td class="old">26/06/19</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/05</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-4">
+      <div class="card-head">
+        <h3>倉持 賢一</h3>
+        <div class="count">4件</div>
+      </div>
+      <div class="badges"><span class="badge fill">メンバーアクセラレーター</span><span class="badge fill">CDT</span><span class="badge newer">TLT</span><span class="badge fill">キースキルズ ウィークリー</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">メンバーアクセラレーター</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/08</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">CDT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/02</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">TLT</td>
+          <td class="old">26/09/28</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ ウィークリー</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/24</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-3">
+      <div class="card-head">
+        <h3>松倉 健治</h3>
+        <div class="count">3件</div>
+      </div>
+      <div class="badges"><span class="badge fill">CDT</span><span class="badge newer">TLT</span><span class="badge fill">ベーシック</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">CDT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/02</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">TLT</td>
+          <td class="old">26/09/20</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr><tr>
+          <td class="train">ベーシック</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/10</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-3">
+      <div class="card-head">
+        <h3>横山 大樹</h3>
+        <div class="count">3件</div>
+      </div>
+      <div class="badges"><span class="badge fill">TLT</span><span class="badge fill">キースキルズ 1to1</span><span class="badge fill">キースキルズ メイン</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ 1to1</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/09</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ メイン</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/30</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-2">
+      <div class="card-head">
+        <h3>増本 重孝</h3>
+        <div class="count">2件</div>
+      </div>
+      <div class="badges"><span class="badge fill">CDT</span><span class="badge fill">キースキルズ リファーラル</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">CDT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/04</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ リファーラル</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/05</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-2">
+      <div class="card-head">
+        <h3>小森 保人</h3>
+        <div class="count">2件</div>
+      </div>
+      <div class="badges"><span class="badge fill">キースキルズ 1to1</span><span class="badge fill">キースキルズ ウィークリー</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">キースキルズ 1to1</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/25</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ ウィークリー</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/17</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-2">
+      <div class="card-head">
+        <h3>飯田 香</h3>
+        <div class="count">2件</div>
+      </div>
+      <div class="badges"><span class="badge newer">CDT</span><span class="badge newer">キースキルズ 1to1</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">CDT</td>
+          <td class="old">25/12/18</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/02</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr><tr>
+          <td class="train">キースキルズ 1to1</td>
+          <td class="old">25/11/10</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/09</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>中村 啓吾</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge newer">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">26/03/26</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>大倉 拓朗</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge fill">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>小渕 茉那虎</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge fill">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/06</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>岡元 智美</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge fill">CDT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">CDT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/04</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>平岡 国彦</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge newer">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">26/03/26</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>梅澤 朗広</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge fill">メンバーアクセラレーター</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">メンバーアクセラレーター</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/08</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>横山 尚武</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge newer">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">26/03/26</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>海沼 功</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge fill">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>清原 佳彩美</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge newer">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">26/03/26</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>田村 鈴夏</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge fill">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/06</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>舩杉 牧子</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge newer">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">26/03/26</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>芳賀 崇利</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge fill">ベーシック</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">ベーシック</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/10</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>越賀 淑恵</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge newer">TLT</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">TLT</td>
+          <td class="old">26/03/26</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/10/31</strong></td>
+          <td class="tag"><span class="pill newer">日付更新</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+
+    <article class="card count-1">
+      <div class="card-head">
+        <h3>軍司 敦哉</h3>
+        <div class="count">1件</div>
+      </div>
+      <div class="badges"><span class="badge fill">キースキルズ 1to1</span></div>
+      <table>
+        <thead><tr><th>トレーニング</th><th>更新前</th><th></th><th>反映日</th><th></th></tr></thead>
+        <tbody><tr>
+          <td class="train">キースキルズ 1to1</td>
+          <td class="old">（空）</td>
+          <td class="arrow">→</td>
+          <td class="new"><strong>26/11/25</strong></td>
+          <td class="tag"><span class="pill fill">新規反映</span></td>
+        </tr></tbody>
+      </table>
+    </article>
+  </div>
+
+  <footer>
+    受講状況スプシ:
+    <a href="https://docs.google.com/spreadsheets/d/1_UP23fpMGGvQ2siMWt9tsJdTFgjG2qGg7VPstFoklbM/edit">https://docs.google.com/spreadsheets/d/1_UP23fpMGGvQ2siMWt9tsJdTFgjG2qGg7VPstFoklbM/edit</a><br>
+    本PDFはトレーニング担当の運用・称賛用メモです。チャプター全体への公開用ではありません。
+  </footer>
+</div>
+</body>
+</html>

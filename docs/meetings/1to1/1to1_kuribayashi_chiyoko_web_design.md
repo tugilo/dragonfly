@@ -25,9 +25,9 @@ source_calendar: "Google Calendar 栗林千代子さん: 1to1調整用（TimeRex
 source_zoom_summary: "ユーザー提供 Zoom 文字起こし要約（2026-09-17 第1回）"
 source_zoom_summary_verified: "2026-09-17 16:24 JST"
 religo_member_id: 346
-religo_one_to_one_id: null
-religo_one_to_one_id_session1: null
-session1_status: completed_markdown_only
+religo_one_to_one_id: 204
+religo_one_to_one_id_session1: 204
+session1_status: completed
 session1_zoom_meeting_id: "86212317902"
 counterparty_email: "c.k19910720@gmail.com"
 counterparty_tel: "070-9454-3087"
@@ -185,7 +185,7 @@ thank_you_status: draft
 - **実施方法:** Zoom（meeting id **86212317902**）
 - **参加者:** 栗林 千代子、次廣 淳
 - **紹介:** 平岡 国彦
-- **Religo:** `members.id=346`。`one_to_ones.id` **未採番**（Zoom 未取込。新規行禁止）
+- **Religo 1to1 レコード:** `one_to_ones.id` = **204**（zoom・Zoom `86212317902` の保留中の取込候補を 2026-11-13 に登録。相手 `members.id=346`）
 - **目的（事前）:** 聞くこと。入会クローズはしない
 - **当日の実体:** 栗林さんの下請けスタイルと単価課題を聞いたあと、次廣のディレクション外注・AI観・紹介（米澤／今西）まで進んだ
 

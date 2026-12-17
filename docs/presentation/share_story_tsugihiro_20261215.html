@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>シェアストーリー 次廣淳 2026-12-15</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --red: #cf2030;
+    --red-soft: #fdecee;
+    --ink: #2b2b2b;
+    --gray: #6b6b6b;
+    --line: #d9d9d9;
+    --pale: #f5f5f5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #888; }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    margin: 0 auto 24px;
+    background: #fff url("assets/bni_share_story_bg.png") center / 100% 100% no-repeat;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  @media print {
+    html, body { background: #fff; }
+    .slide { margin: 0; }
+  }
+  .inner {
+    position: absolute;
+    left: 90px; right: 90px; top: 64px; bottom: 110px;
+    display: flex; flex-direction: column;
+  }
+  .kicker { color: var(--red); font-weight: 700; font-size: 22px; letter-spacing: .04em; }
+  h1 { font-size: 46px; font-weight: 800; line-height: 1.3; margin-top: 6px; }
+  h1 .em { color: var(--red); }
+  .sub { color: var(--gray); font-size: 24px; margin-top: 10px; }
+  .body { flex: 1; display: flex; align-items: center; justify-content: center; }
+
+  /* 1 表紙 */
+  .cover .inner { justify-content: center; }
+  .cover .name { font-size: 64px; font-weight: 800; margin-top: 8px; }
+  .cover .bar { width: 70px; height: 4px; background: var(--red); margin: 22px 0 34px; }
+  .cover .title { font-size: 52px; font-weight: 800; line-height: 1.35; }
+  .cover .title .em { color: var(--red); }
+
+  /* 共通パーツ */
+  .box {
+    border: 3px solid var(--line); border-radius: 18px; background: #fff;
+    padding: 18px 22px; text-align: center; font-size: 26px; font-weight: 700; line-height: 1.35;
+  }
+  .box.red { border-color: var(--red); background: var(--red-soft); }
+  .box.solid { border-color: var(--red); background: var(--red); color: #fff; }
+  .box small { display: block; font-size: 18px; font-weight: 500; color: var(--gray); margin-top: 4px; }
+  .box.solid small { color: #ffe3e6; }
+  .arrow { color: var(--red); font-size: 40px; font-weight: 800; padding: 0 10px; }
+  .chip {
+    display: inline-block; border-radius: 999px; padding: 8px 20px; font-size: 22px; font-weight: 700;
+    background: var(--pale); border: 2px solid var(--line);
+  }
+  .chip.red { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* 2 入会前 */
+  .timeline { width: 100%; }
+  .tl-track { position: relative; height: 150px; }
+  .tl-before {
+    position: absolute; left: 0; top: 46px; width: 62%; height: 58px; border-radius: 14px;
+    background: repeating-linear-gradient(135deg, #e4e4e4 0 18px, #efefef 18px 36px);
+    display: flex; align-items: center; justify-content: space-around; padding: 0 30px;
+    font-size: 34px; font-weight: 800; color: #9a9a9a;
+  }
+  .tl-after {
+    position: absolute; left: 66%; right: 0; top: 46px; height: 58px; border-radius: 14px;
+    background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 800;
+  }
+  .tl-labels { display: flex; font-size: 22px; color: var(--gray); font-weight: 700; }
+  .tl-labels div:first-child { width: 66%; }
+  .thought {
+    margin: 0 auto 34px; width: 640px; position: relative;
+    background: var(--pale); border-radius: 30px; padding: 22px 30px; text-align: center;
+    font-size: 28px; font-weight: 700; color: #555;
+  }
+  .thought:after {
+    content: ""; position: absolute; left: 120px; bottom: -22px;
+    border: 12px solid transparent; border-top: 14px solid var(--pale);
+  }
+
+  /* 3 売上 */
+  .sales { display: flex; align-items: center; gap: 70px; }
+  .legend { display: flex; flex-direction: column; gap: 26px; }
+  .lg { display: flex; align-items: center; gap: 18px; }
+  .lg .sw { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+  .lg .t { font-size: 24px; font-weight: 700; }
+  .lg .v { font-size: 40px; font-weight: 800; }
+  .lg .n { font-size: 19px; color: var(--gray); font-weight: 500; }
+  .profit {
+    margin-top: 8px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700;
+  }
+
+  /* 4 三つの行動 */
+  .three { display: flex; gap: 34px; width: 100%; }
+  .card {
+    flex: 1; border-radius: 22px; border: 3px solid var(--line); padding: 30px 20px 26px; text-align: center;
+    background: #fff;
+  }
+  .card .num {
+    width: 54px; height: 54px; border-radius: 50%; background: var(--red); color: #fff;
+    font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+  }
+  .card svg { width: 110px; height: 110px; }
+  .card .ct { font-size: 30px; font-weight: 800; margin-top: 12px; }
+  .card .cs { font-size: 21px; color: var(--gray); margin-top: 8px; line-height: 1.45; }
+
+  /* 5 出会いの流れ */
+  .flow { display: flex; align-items: center; justify-content: center; }
+  .flow .box { white-space: nowrap; padding: 16px 18px; font-size: 24px; }
+  .flow .box small { font-size: 16px; }
+  .flow .arrow { font-size: 34px; padding: 0 6px; }
+  .rows { display: flex; flex-direction: column; gap: 30px; width: 100%; align-items: center; }
+  .turn { color: var(--red); font-size: 34px; font-weight: 800; line-height: 1; }
+
+  /* 6 伝え方 */
+  .vs { display: flex; align-items: stretch; gap: 40px; width: 100%; }
+  .side { flex: 1; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .side.ng { background: var(--pale); }
+  .side.ok { background: var(--red-soft); border: 3px solid var(--red); }
+  .mark { font-size: 54px; font-weight: 900; line-height: 1; }
+  .ng .mark { color: #9a9a9a; }
+  .ok .mark { color: var(--red); }
+  .say {
+    background: #fff; border-radius: 18px; padding: 16px 24px; font-size: 28px; font-weight: 800; text-align: center;
+    box-shadow: 0 2px 0 rgba(0,0,0,.06);
+  }
+  .react { font-size: 23px; color: var(--gray); font-weight: 700; text-align: center; line-height: 1.5; }
+  .react b { color: var(--red); }
+  .tags { display: flex; gap: 12px; }
+
+  /* 7 記録 */
+  .pipe { display: flex; align-items: center; justify-content: center; }
+  .pipe .box { font-size: 32px; padding: 24px 30px; white-space: nowrap; }
+  .branch { display: flex; flex-direction: column; gap: 22px; }
+
+  /* 8 サイクル */
+  .cyclewrap { display: flex; align-items: center; gap: 50px; }
+  .examples { display: flex; flex-direction: column; gap: 18px; }
+  .ex { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 700; }
+
+  /* 9 結果 */
+  .result { display: flex; align-items: center; gap: 60px; }
+  .big { text-align: center; }
+  .big .label { font-size: 26px; font-weight: 700; color: var(--gray); }
+  .big .num { font-size: 150px; font-weight: 900; color: var(--red); line-height: 1; letter-spacing: -.02em; }
+  .big .num span { font-size: 60px; }
+  .big .unit { font-size: 30px; font-weight: 800; }
+  .chain { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .chain .arrow { transform: rotate(90deg); padding: 0; font-size: 34px; }
+
+  /* 10 種まき */
+  .seed { display: flex; align-items: flex-end; justify-content: center; gap: 60px; }
+  .stage { text-align: center; }
+  .stage .lbl { font-size: 22px; font-weight: 700; color: var(--gray); margin-top: 10px; }
+  .seedmsg { margin-top: 30px; text-align: center; }
+
+  /* 11 締め */
+  .actions { display: flex; gap: 40px; width: 100%; }
+  .action {
+    flex: 1; border-radius: 26px; background: var(--red-soft); border: 3px solid var(--red);
+    padding: 34px 28px; display: flex; align-items: center; gap: 24px;
+  }
+  .action svg { width: 96px; height: 96px; flex: none; }
+  .action .at { font-size: 34px; font-weight: 800; line-height: 1.35; }
+  .action .at .em { color: var(--red); }
+  .sign { text-align: center; margin-top: 30px; font-size: 24px; color: var(--gray); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="slide cover">
+  <div class="inner">
+    <div class="kicker">AI業務改善システム構築</div>
+    <div class="name">次廣 淳</div>
+    <div class="bar"></div>
+    <div class="title">入会8ヶ月、<br>トレーニングを<span class="em">出会いと学びの場</span>に</div>
+  </div>
+</section>
+
+<!-- 3 売上 -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">入会してからの8ヶ月</div>
+    <h1>売上 <span class="em">3,000万円超</span></h1>
+    <div class="body">
+      <div class="sales">
+        <svg width="330" height="330" viewBox="0 0 330 330">
+          <circle cx="165" cy="165" r="120" fill="none" stroke="#e3e3e3" stroke-width="52"/>
+          <circle cx="165" cy="165" r="120" fill="none" stroke="#cf2030" stroke-width="52"
+                  stroke-dasharray="150.8 753.98" transform="rotate(-90 165 165)"/>
+          <text x="165" y="150" text-anchor="middle" font-size="24" font-weight="700" fill="#6b6b6b">入会後</text>
+          <text x="165" y="196" text-anchor="middle" font-size="38" font-weight="800" fill="#2b2b2b">3,000万超</text>
+        </svg>
+        <div class="legend">
+          <div class="lg"><div class="sw" style="background:#cf2030"></div>
+            <div><div class="t">BNIからのお仕事</div><div class="v">約600万円</div></div></div>
+          <div class="lg"><div class="sw" style="background:#e3e3e3"></div>
+            <div><div class="t">BNI以外のお仕事</div><div class="v">2,400万円超</div>
+            <div class="n">ここにもトレーニングの学びが生きている</div></div></div>
+          <div class="profit"><span class="chip">仕入れなし</span><span class="arrow" style="font-size:30px">→</span><span class="chip red">ほぼそのまま利益</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 トレーニング＝出会い -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">トレーニング ＝ 出会いの場</div>
+    <h1>同じ部屋になったら、<span class="em">その日のうちに</span>連絡</h1>
+    <div class="sub">メンバーなら誰でも受けられるトレーニングを、学びだけでなく<b style="color:#cf2030">ネットワーキングの場</b>にも</div>
+    <div class="body">
+      <div class="rows">
+        <div class="flow">
+          <div class="box">トレーニング<small>入会1ヶ月で13</small></div>
+          <div class="arrow">→</div>
+          <div class="box">同じ部屋に<small>他チャプターの方</small></div>
+          <div class="arrow">→</div>
+          <div class="box red">その日に連絡</div>
+          <div class="arrow">→</div>
+          <div class="box">1to1</div>
+        </div>
+        <div class="turn">↓</div>
+        <div class="flow">
+          <div class="box">別の回で再会</div>
+          <div class="arrow">→</div>
+          <div class="box">2回目の1to1<small>雑談</small></div>
+          <div class="arrow">→</div>
+          <div class="box red">悩みがぽろっと</div>
+          <div class="arrow">→</div>
+          <div class="box">提案</div>
+          <div class="arrow">→</div>
+          <div class="box solid">お仕事に</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5b 仲間につなぐ -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">トレーニング ＝ 出会いの場</div>
+    <h1>出会った方を、<span class="em">仲間につなぐ</span></h1>
+    <div class="body">
+      <div style="display:flex;align-items:center;gap:60px">
+        <svg width="680" height="330" viewBox="0 0 680 330">
+          <defs>
+            <marker id="ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#cf2030"/>
+            </marker>
+          </defs>
+          <g fill="#bdbdbd">
+            <circle cx="90" cy="70" r="34"/><circle cx="90" cy="165" r="34"/><circle cx="90" cy="260" r="34"/>
+          </g>
+          <g fill="#cf2030">
+            <circle cx="540" cy="70" r="34"/><circle cx="540" cy="165" r="34"/><circle cx="540" cy="260" r="34"/>
+          </g>
+          <g stroke="#cf2030" stroke-width="5" fill="none" marker-end="url(#ca)">
+            <path d="M130 70 C300 70 330 165 498 165"/>
+            <path d="M130 165 C300 165 330 260 498 260"/>
+            <path d="M130 260 C300 260 330 70 498 70"/>
+          </g>
+          <rect x="260" y="138" width="120" height="54" rx="14" fill="#fff" stroke="#cf2030" stroke-width="3"/>
+          <text x="320" y="174" text-anchor="middle" font-size="26" font-weight="800" fill="#cf2030">つなぐ</text>
+          <text x="90" y="322" text-anchor="middle" font-size="22" font-weight="700" fill="#6b6b6b">他チャプターの方</text>
+          <text x="540" y="322" text-anchor="middle" font-size="22" font-weight="700" fill="#cf2030">DragonFlyのメンバー</text>
+        </svg>
+        <div style="text-align:center">
+          <div style="font-size:24px;font-weight:700;color:#6b6b6b">出すリファーラル</div>
+          <div style="font-size:30px;font-weight:800;margin-top:6px">毎週</div>
+          <div style="font-size:120px;font-weight:900;color:#cf2030;line-height:1">2<span style="font-size:44px">件以上</span></div>
+          <div class="chip" style="margin-top:16px">入会したころから</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 トレーニング＝学び -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">トレーニング ＝ 答え合わせと学びの場</div>
+    <h1>できることを<span class="em">具体的に</span>伝える</h1>
+    <div class="flow" style="margin-top:18px;justify-content:flex-start">
+      <div class="box" style="font-size:21px;padding:10px 16px">これまでのやり方</div>
+      <div class="arrow">→</div>
+      <div class="box" style="font-size:21px;padding:10px 16px">トレーニング</div>
+      <div class="arrow">→</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px"><div class="box red" style="font-size:19px;padding:6px 14px;white-space:nowrap">合っていた</div><div class="arrow">→</div><div class="box solid" style="font-size:19px;padding:6px 14px;white-space:nowrap">自信</div></div>
+        <div style="display:flex;align-items:center;gap:10px"><div class="box" style="font-size:19px;padding:6px 14px;white-space:nowrap">ずれていた</div><div class="arrow">→</div><div class="box solid" style="font-size:19px;padding:6px 14px;white-space:nowrap">すぐ直す</div></div>
+      </div>
+    </div>
+    <div class="body" style="margin-top:16px">
+      <div class="vs">
+        <div class="side ng">
+          <div class="mark">×</div>
+          <div class="say">「何でもできます」</div>
+          <div class="react">聞いた人は<br>誰を紹介していいか分からない</div>
+        </div>
+        <div class="side ok">
+          <div class="mark">○</div>
+          <div class="say">「探す・書き写す・確認する<br>この手間をなくします」</div>
+          <div class="react">お客様から<br><b>「実は、うちもそこで困っていて」</b></div>
+          <div class="tags"><span class="chip">BNIの中でも</span><span class="chip red">BNIの外でも</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 結果 -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">続けた結果</div>
+    <h1>BNIに入ったから、<span class="em">これだけの方と話せた</span></h1>
+    <div class="body">
+      <div class="result">
+        <div class="big">
+          <div class="label">8ヶ月の1to1</div>
+          <div class="num">240<span>回超</span></div>
+        </div>
+        <div class="chain">
+          <div class="box">1to1</div>
+          <div class="arrow">→</div>
+          <div class="box red">紹介</div>
+          <div class="arrow">→</div>
+          <div class="box solid">お仕事</div>
+          <div class="sub" style="font-size:20px;margin-top:6px">この流れが、できつつある</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 先回り -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">最後にもう一つ</div>
+    <h1>困る前に、<span class="em">先回りして提案する</span></h1>
+    <div class="body" style="flex-direction:column;gap:34px">
+      <svg width="1000" height="190" viewBox="0 0 1000 190">
+        <defs>
+          <marker id="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#9a9a9a"/>
+          </marker>
+        </defs>
+        <line x1="20" y1="120" x2="975" y2="120" stroke="#9a9a9a" stroke-width="6" marker-end="url(#ta)"/>
+        <circle cx="90" cy="120" r="14" fill="#2b2b2b"/>
+        <text x="90" y="170" text-anchor="middle" font-size="24" font-weight="700" fill="#2b2b2b">話を聞く</text>
+        <circle cx="400" cy="120" r="20" fill="#cf2030"/>
+        <rect x="270" y="14" width="260" height="62" rx="16" fill="#cf2030"/>
+        <text x="400" y="55" text-anchor="middle" font-size="27" font-weight="800" fill="#fff">ここで先に提案</text>
+        <path d="M400 76 L400 98" stroke="#cf2030" stroke-width="5"/>
+        <text x="400" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#cf2030">「この先、ここで困りそう」</text>
+        <circle cx="760" cy="120" r="14" fill="#9a9a9a"/>
+        <text x="760" y="64" text-anchor="middle" font-size="24" font-weight="700" fill="#9a9a9a">困ってから動く</text>
+        <text x="760" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#9a9a9a">困りごとが起きる</text>
+      </svg>
+      <div style="display:flex;align-items:center;gap:26px">
+        <svg width="110" height="110" viewBox="0 0 150 150"><rect x="10" y="112" width="130" height="26" rx="8" fill="#b7896a"/><path d="M75 112 V78" stroke="#3f8f4a" stroke-width="7" stroke-linecap="round"/><path d="M75 86 C58 84 52 70 54 62 C66 62 76 72 75 86 Z" fill="#5fb36b"/><path d="M75 80 C90 80 98 66 96 58 C84 58 74 68 75 80 Z" fill="#5fb36b"/></svg>
+        <div>
+          <div style="font-size:22px;font-weight:700;color:#6b6b6b">来年に向けた種まき</div>
+          <div class="box red" style="font-size:28px;padding:16px 28px;margin-top:8px;text-align:left">使う人が難しいことを考えなくても、安全にAIを使える仕組み</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 締め -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">特別な才能はいりません</div>
+    <h1>私がやってきたのは、<span class="em">これだけ</span></h1>
+    <div class="body" style="flex-direction:column">
+      <div class="actions">
+        <div class="action">
+          <svg viewBox="0 0 100 100"><rect x="12" y="22" width="76" height="52" rx="12" fill="#cf2030"/><path d="M30 74 L26 90 L46 74 Z" fill="#cf2030"/><path d="M30 44 H70 M30 56 H58" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+          <div class="at">会った人には<br><span class="em">その日のうちに</span>連絡</div>
+        </div>
+        <div class="action">
+          <svg viewBox="0 0 100 100"><circle cx="34" cy="34" r="15" fill="#2b2b2b"/><circle cx="68" cy="34" r="15" fill="#cf2030"/><path d="M8 86 C8 62 60 62 60 86 Z" fill="#2b2b2b"/><path d="M42 86 C42 62 94 62 94 86 Z" fill="#cf2030"/></svg>
+          <div class="at">出会った方を<br><span class="em">仲間に</span>つなぐ</div>
+        </div>
+      </div>
+      <div class="sign">AI業務改善システム構築　次廣 淳</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

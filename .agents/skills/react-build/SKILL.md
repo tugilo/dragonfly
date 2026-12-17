@@ -22,7 +22,7 @@ docker compose -f infra/compose/docker-compose.yml --env-file project.env exec n
 
 ## 関連
 
-- モック SSOT: `http://localhost/mock/religo-admin-mock.html`
+- モック SSOT: `http://localhost:86/mock/religo-admin-mock.html`
 - UI Phase: `/mock-ui-verify` Skill も参照
 - 実体: `www/public/mock/religo-admin-mock.html`
 
