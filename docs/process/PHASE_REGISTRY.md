@@ -324,6 +324,7 @@
 | 323 | 1to1 の登録経路を Zoom 取込と手動登録の2つとし、ID の正を `one_to_ones.id` と明記（衝突しない仕組みの調査・ギャップ G1〜G6 記録） | docs | completed | develop（merge `1f872c1ab392bb5a819c56d53029670b0532dc51`） | 2026-11-06 |
 | 324 | ウィークリー稿 A〜E を25秒に合わせて少し長くする（147〜157字・シーダーは選択中パターンを維持・ローカル DB 反映） | implement | completed | develop（merge `69e8121db5895fc61424af514cce419323326016`） | 2026-12-17 |
 | 325 | 運営資産を DragonFly の Google アカウントで継承する計画（確定版 2026-12-05 11:36。次は 12/10 LTST） | docs | completed | develop（merge `69e8121db5895fc61424af514cce419323326016`・Drive 未変更） | 2026-12-17 |
+| 326 | 復号不能な AI/Zoom Secret の再保存 500 修正（replaceEncryptedAttribute） | implement | in_progress | feature/phase326-ai-credential-reencrypt-fix | 2026-12-17 |
 
 ## Statusの値
 - planned     : PLAN作成済み、未着手

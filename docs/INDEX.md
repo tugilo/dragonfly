@@ -1072,6 +1072,9 @@ Phase 別の詳細な PLAN / WORKLOG / REPORT を置く場合は docs/process/ �
 | [phases/PHASE_325_google_account_succession_PLAN.md](process/phases/PHASE_325_google_account_succession_PLAN.md) | Phase 325（docs）: 運営資産をチャプターの Google アカウントで継承する計画の PLAN。 |
 | [phases/PHASE_325_google_account_succession_WORKLOG.md](process/phases/PHASE_325_google_account_succession_WORKLOG.md) | Phase 325 WORKLOG。所有権はアカウント種別で分かれる、という判断。 |
 | [phases/PHASE_325_google_account_succession_REPORT.md](process/phases/PHASE_325_google_account_succession_REPORT.md) | Phase 325 REPORT。2026-12-05 11:48 JST に完了。確定版は 11:36。merge は未実施。Drive は未変更。 |
+| [phases/PHASE_326_ai_credential_reencrypt_fix_PLAN.md](process/phases/PHASE_326_ai_credential_reencrypt_fix_PLAN.md) | Phase 326（implement）: 復号不能 API キー再保存の 500 修正 PLAN。 |
+| [phases/PHASE_326_ai_credential_reencrypt_fix_WORKLOG.md](process/phases/PHASE_326_ai_credential_reencrypt_fix_WORKLOG.md) | Phase 326 WORKLOG。originalIsEquivalent の DecryptException が原因。 |
+| [phases/PHASE_326_ai_credential_reencrypt_fix_REPORT.md](process/phases/PHASE_326_ai_credential_reencrypt_fix_REPORT.md) | Phase 326 REPORT。実装完了・merge/本番は未。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_PLAN.md](process/phases/PHASE_323_onetoone_manual_registration_rule_PLAN.md) | Phase 323（docs・in_progress）: 1to1 の登録経路を Zoom 取込と手動登録の2つとし、ID の正を `one_to_ones.id` と明記。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_WORKLOG.md](process/phases/PHASE_323_onetoone_manual_registration_rule_WORKLOG.md) | Phase 323 WORKLOG（衝突しない仕組みの調査・ルール改訂の判断）。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_REPORT.md](process/phases/PHASE_323_onetoone_manual_registration_rule_REPORT.md) | Phase 323 REPORT（結果・ギャップ G1〜G6・Merge Evidence は commit 後）。 |

@@ -142,4 +142,34 @@ class UserZoomCredentialTest extends TestCase
             ->assertStatus(422)
             ->assertJsonPath('ok', false);
     }
+
+    public function test_can_overwrite_unreadable_encrypted_secrets(): void
+    {
+        $u = $this->user();
+        Sanctum::actingAs($u);
+        $cred = UserZoomCredential::create([
+            'user_id' => $u->id,
+            'client_id' => 'cid',
+            'is_active' => true,
+        ]);
+        \Illuminate\Support\Facades\DB::table('user_zoom_credentials')
+            ->where('id', $cred->id)
+            ->update([
+                'client_secret' => 'eyJpdiI6InRlc3QiLCJ2YWx1ZSI6ImZha2UiLCJtYWMiOiJmYWtlIiwidGFnIjoiIn0=',
+                'webhook_secret_token' => 'eyJpdiI6InRlc3QiLCJ2YWx1ZSI6ImZha2UiLCJtYWMiOiJmYWtlIiwidGFnIjoiIn0=',
+            ]);
+
+        $this->putJson('/api/zoom/credentials', [
+            'client_id' => 'cid',
+            'client_secret' => 'new-client-secret',
+            'webhook_secret_token' => 'new-webhook-secret',
+        ])->assertOk()
+            ->assertJsonPath('has_client_secret', true)
+            ->assertJsonPath('has_webhook_secret', true)
+            ->assertJsonPath('credential_decrypt_error', false);
+
+        $row = UserZoomCredential::where('user_id', $u->id)->first();
+        $this->assertSame('new-client-secret', $row->client_secret);
+        $this->assertSame('new-webhook-secret', $row->webhook_secret_token);
+    }
 }

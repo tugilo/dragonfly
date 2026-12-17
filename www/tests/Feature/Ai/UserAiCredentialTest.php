@@ -128,6 +128,36 @@ class UserAiCredentialTest extends TestCase
             ->assertJsonPath('credential_decrypt_error', true);
     }
 
+    public function test_can_overwrite_unreadable_encrypted_api_key(): void
+    {
+        $u = $this->user();
+        Sanctum::actingAs($u);
+        $cred = UserAiCredential::create([
+            'user_id' => $u->id,
+            'ai_enabled' => true,
+            'provider' => 'openai',
+            'model' => 'gpt-4o-mini',
+            'is_active' => true,
+        ]);
+        \Illuminate\Support\Facades\DB::table('user_ai_credentials')
+            ->where('id', $cred->id)
+            ->update(['api_key' => 'eyJpdiI6InRlc3QiLCJ2YWx1ZSI6ImZha2UiLCJtYWMiOiJmYWtlIiwidGFnIjoiIn0=']);
+
+        $this->putJson('/api/ai/credentials', [
+            'ai_enabled' => true,
+            'provider' => 'openai',
+            'model' => 'gpt-4o-mini',
+            'api_key' => 'sk-reencrypted-after-corrupt',
+        ])->assertOk()
+            ->assertJsonPath('has_api_key', true)
+            ->assertJsonPath('credential_decrypt_error', false);
+
+        $this->assertSame(
+            'sk-reencrypted-after-corrupt',
+            UserAiCredential::where('user_id', $u->id)->first()->api_key
+        );
+    }
+
     public function test_accepts_gpt5_5_model(): void
     {
         Sanctum::actingAs($this->user());
