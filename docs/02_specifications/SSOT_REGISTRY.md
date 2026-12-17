@@ -19,7 +19,7 @@ AIは仕様を参照する際、必ずこの一覧を起点とする。
 | SPEC-012 | Zoom 連携による 1 to 1 予定・実施・要約取り込み | ../SSOT/ZOOM_ONETOONE_SYNC_REQUIREMENTS.md | active（主要コード・Phase A〜D 実装）／記録: Phase 151（要件）・Phase 152（実装）・154（ユーザー単位） |
 | SPEC-013 | 1 to 1 事前準備（NCAS/PDF 添付・テキスト化・AI 原稿生成・BYO key） | ../SSOT/ONETOONE_PREP_PROFILE_REQUIREMENTS.md | active（P1+P2 主要コード・OpenAI 実装）／記録: Phase 155 |
 | SPEC-014 | 定例会議事録 DB 化（meeting_minutes・file→DB・Meeting ハブ IA） | ../SSOT/CHAPTER_MINUTES_REQUIREMENTS.md | active（主要コード）／記録: Phase 180 |
-| SPEC-015 | 1 to 1 実施後リファーラル提案（一覧ボタン・提案モーダル・run 保存・introductions リンク） | ../SSOT/ONETOONE_REFERRAL_SUGGESTION_REQUIREMENTS.md | active（**MVP 190–192 実装済み**／Phase F=195） |
+| SPEC-015 | 1 to 1 実施後リファーラル提案（一覧ボタン・提案モーダル・run 保存・introductions リンク） | ../SSOT/ONETOONE_REFERRAL_SUGGESTION_REQUIREMENTS.md | active（**MVP 190–192 実装済み**／Phase F=195／**実践シナリオ §3.4・COMMON §0.9 は Phase 327 docs・実装は後続**） |
 | SPEC-016 | 定例会議事録リファーラル提案（MP・ウィークリー等・Meetings 入口・run 保存・introductions＋meeting_id） | ../SSOT/CHAPTER_MEETING_REFERRAL_SUGGESTION_REQUIREMENTS.md | active（**MVP 190–192 実装済み**／Phase F=195） |
 | SPEC-017 | SONAE 要件定義（Religo オプション／単体利用・Member Roster・JMAXML 9種・閾値 UI・DragonFly PoC） | ../SSOT/SONAE_REQUIREMENTS.md | draft／記録: Phase 224・232・241・243・244 PLAN |
 | SPEC-018 | チームMTG議事録 DB 化（meeting_types・team_id・import-team-minutes・Meetings 種別履歴） | ../SSOT/TEAM_MEETING_MINUTES_REQUIREMENTS.md | active（要件確定・実装未着手）／記録: Phase 234 |
@@ -27,7 +27,8 @@ AIは仕様を参照する際、必ずこの一覧を起点とする。
 | SPEC-020 | 1to1 実施後記録のマルチユーザー化（要約コピペ・AI 校正 BYO key・プライベート DB 保存） | ../SSOT/ONETOONE_MULTIUSER_MINUTES_REQUIREMENTS.md | draft（要件確定・実装未着手） |
 | SPEC-021 | リージョン・チャプターマスタとクロスチャプター 1to1 相手選択（東京 NE シード・手動 ad-hoc） | ../SSOT/REGION_CHAPTER_MASTER_CROSS_CHAPTER_1TO1_REQUIREMENTS.md | active（**Phase 272** シード・API・1to1 UI 主要コード／**Phase 302** T6 他チャプター登録済み相手検索）／Fit&Gap: [FIT_AND_GAP_REGION_CHAPTER_MASTER_CROSS_CHAPTER_1TO1.md](../SSOT/FIT_AND_GAP_REGION_CHAPTER_MASTER_CROSS_CHAPTER_1TO1.md) |
 | SPEC-022 | つなぐ準備 — リファーラル候補ごとの紹介文作成（A/B 手動指定・了承依頼・グループ投稿コピペ） | ../SSOT/CONNECTION_PREPARATION_REQUIREMENTS.md | active（要件確定・**Phase 274** 実装予定） |
-| — | リファーラル提案 共通（§0 理念・§0.8 つなぎ手・§0.8.6 二経路・§0.8.7 Givers Gain） | ../SSOT/REFERRAL_SUGGESTION_COMMON.md | active |
+| — | リファーラル提案 共通（§0 理念・§0.8・**§0.9 実践シナリオ**・Givers Gain） | ../SSOT/REFERRAL_SUGGESTION_COMMON.md | active（Phase 327 で §0.9 追加） |
+| — | リファーラル提案 × 実践ルール Fit&Gap | ../SSOT/FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md | active（Phase 327） |
 
 ## Statusの値
 - active     : 現在有効なSSOT

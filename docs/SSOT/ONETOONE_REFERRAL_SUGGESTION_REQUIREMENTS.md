@@ -1,28 +1,30 @@
 # 1 to 1 実施後リファーラル提案 — SSOT
 
 **Spec ID:** SPEC-015（[SSOT_REGISTRY.md](../02_specifications/SSOT_REGISTRY.md) 参照）  
-**ステータス:** active（要件確定・MVP 190–192 実装済み・**全記録理念は COMMON §0 Phase F**）  
+**ステータス:** active（要件確定・MVP 190–192 実装済み・横断 Phase 195・**実践シナリオは COMMON §0.9 / Phase 327**）  
 **作成:** 2026-06-04 12:43 JST  
-**最終更新:** 2026-06-04 22:14 JST  
-**共通:** [REFERRAL_SUGGESTION_COMMON.md](REFERRAL_SUGGESTION_COMMON.md)（**§0 理念**・§0.5 フライホイール・§0.7 共有同意・**§0.8 つなぎ手経由**・§0.8.6 二経路・**§0.8.7 Givers Gain**）  
+**最終更新:** 2026-12-17 17:22 JST  
+**共通:** [REFERRAL_SUGGESTION_COMMON.md](REFERRAL_SUGGESTION_COMMON.md)（**§0 理念**・§0.5・§0.7・**§0.8**・**§0.9 実践シナリオ**）  
 **姉妹 Spec:** [CHAPTER_MEETING_REFERRAL_SUGGESTION_REQUIREMENTS.md](CHAPTER_MEETING_REFERRAL_SUGGESTION_REQUIREMENTS.md)（SPEC-016・定例会 MP 等）  
-**前提:** [PROJECT_NAMING.md](../PROJECT_NAMING.md)、[REFERRAL_RECORDING_REQUIREMENTS.md](REFERRAL_RECORDING_REQUIREMENTS.md)（SPEC-009）、[ONETOONE_PREP_PROFILE_REQUIREMENTS.md](ONETOONE_PREP_PROFILE_REQUIREMENTS.md)（SPEC-013）、[DATA_MODEL.md](DATA_MODEL.md)
+**前提:** [PROJECT_NAMING.md](../PROJECT_NAMING.md)、[REFERRAL_RECORDING_REQUIREMENTS.md](REFERRAL_RECORDING_REQUIREMENTS.md)（SPEC-009）、[ONETOONE_PREP_PROFILE_REQUIREMENTS.md](ONETOONE_PREP_PROFILE_REQUIREMENTS.md)（SPEC-013）、[DATA_MODEL.md](DATA_MODEL.md)  
+**実装ギャップ:** [FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md](FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md)
 
 ---
 
 ## 1. 目的
 
-**121（1 to 1）の実施結果**（主に `one_to_ones.notes` の議事録 Markdown）から、**外部リファーラルとして記録しうる紹介候補**を抽出し、利用者に**提案**する。利用者が確認・編集したうえで、既存の **`introductions`（SPEC-009）** に接続できるようにする。
+**121（1 to 1）の実施結果**（主に `one_to_ones.notes` の議事録 Markdown）から、**相手（subject）のために誰へ繋ぐべきか**の紹介候補を抽出し、利用者に**提案**する。利用者が確認・編集したうえで、既存の **`introductions`（SPEC-009）** に接続できるようにする。
 
-機能族全体の製品理念（BNI リファーラル・マーケット、つなぎ手経由、Givers Gain）は **COMMON §0・§0.8** を正とする。本 SPEC は **121 入口**と **MVP（当該 `notes` のみ）** の要件を定義する。
+機能族全体の製品理念は **COMMON §0・§0.8・§0.9** を正とする。本 SPEC は **121 入口**の要件を定義する。MVP（当該 `notes` のみ）に加え、To-Be では subject 種別（自章／他チャプター／ゲスト）に応じた候補を出す（§3.4・COMMON §0.9）。
 
 ### 1.0 BNI 理念との位置づけ（COMMON 参照）
 
-| テーマ | 本 SPEC / MVP | Phase F（COMMON §0） |
-|--------|---------------|----------------------|
-| **Givers Gain** | 議事録で **自分が from** として紹介する合意の履行（経路 **① 自己履歴**） | 他者ネットワーク由来は **A に紹介依頼**（経路 **②**）。`from=A`, `to=C`（§0.8.7） |
-| **きっかけ作り** | 121 一覧「リファーラル」で **取りこぼし防止** | 横断マッチングで **②** の候補。B へ直接コンタクト UI **禁止** |
-| **秘匿** | 他者 121 は参照しない | §0.7 横断共有 ON/OFF |
+| テーマ | 本 SPEC / MVP | To-Be（COMMON §0.8・§0.9） |
+|--------|---------------|---------------------------|
+| **相手中心** | 議事録に書かれた紹介の取りこぼし | **subject に合う人**を提案（他チャプター→自章、ゲスト→紹介者経由） |
+| **Givers Gain** | 議事録で **自分が from** として紹介する合意の履行（経路 **①**） | 他者／紹介者ネットワークは **A に紹介依頼**（経路 **②**）。横取り禁止 |
+| **きっかけ作り** | 121 一覧「リファーラル」 | 横断＋実践シナリオ。直接横取り UI **禁止** |
+| **秘匿** | 他者 121 は参照しない（MVP） | §0.7 横断共有 ON/OFF |
 | **記録の正** | `introductions`（SPEC-009） | 同上。自動作成禁止 |
 
 ### 1.1 解く課題
@@ -99,6 +101,18 @@
 4. **保存して紹介に登録** — 上記に加え `POST /api/introductions` 相当で行を作成し、`introduction_id` を提案行に記録。
 
 いずれも **確認ダイアログ**を挟む（誤登録防止）。
+
+### 3.4 subject 種別ごとの期待出力（To-Be・COMMON §0.9）
+
+| subject | 判定の目安 | 期待する提案 | 実行フロー |
+|---------|------------|--------------|------------|
+| **他チャプター** | `target.workspace_id` ≠ owner の章 | **自章メンバー**をリファーラル候補として **1 件以上**（目標） | 典型は owner が from として紹介 |
+| **ゲスト／ビジター** | `type=guest` 等、または章未所属 | **自章メンバー**（本命）＋任意で他章 | **紹介者へ伝え、紹介者から繋ぐ**。紹介者本人はつなぎ先にしない |
+| **自章メンバー** | 双方が同一 workspace | 社外ラベル・つなぎ手経由（社外 B）中心。**自章メンバー同士の「会うべき」は出さない** | §0.8 |
+
+**紹介者の特定（実装 Phase）:** 議事録メタ・本文の「○○紹介」、将来の `referrer_member_id` 等。特定できた紹介者は **候補のつなぎ先から除外**し、ゲスト経路では **connector 既定**に使う。
+
+**反例（出してはいけない）:** ゲスト・砂山さんの 121 で、紹介者・倉持さんを「つなぎ先／会う相手」として出す（2026-12-17 本番 `#230` suggestion `#72`）。
 
 ---
 
@@ -337,9 +351,10 @@
 | # | 論点 | 暫定 |
 |---|------|------|
 | 1 | 同一 digest で再生成ボタンを押したとき | 既存最新 run を返す（§4.2） |
-| 2 | 相手が visitor で紹介先がチャプター外のみのとき | `suggested_to_label` のみ。`introductions` は to が member のときのみワンクリック登録（P1） |
+| 2 | 相手が visitor で紹介先がチャプター外のみのとき | 社外ラベルは継続可。**To-Be では自章メンバー候補＋紹介者経由**を優先（§3.4） |
 | 3 | 1 提案から複数 introductions | P1 は 1:1。複数紹介は提案を分割して生成 |
 | 4 | run / suggestion の物理削除 | 採用しない（§6） |
+| 5 | 紹介者の自動特定精度 | メタ／本文／明示フィールド。曖昧なら候補に載せず UI で確認（実装 Phase） |
 
 ---
 
@@ -347,6 +362,7 @@
 
 | 日付 | 内容 |
 |------|------|
+| 2026-12-17 17:22 JST | §1・§3.4 を COMMON §0.9（相手中心・他チャプター／ゲスト・紹介者除外）に整合。Phase 327。 |
 | 2026-06-04 22:14 JST | §1.0 BNI 理念（COMMON §0.8・§0.8.6–7）。非目的に直接コンタクト・横取り禁止。用語に corpus_source 等。 |
 | 2026-06-04 12:54 JST | COMMON・SPEC-016 連携。非目的に定例会を明記。関連 SSOT 更新。 |
 | 2026-06-04 12:43 JST | 初版。一覧リファーラルボタン・提案モーダル・run 保存・つなぎ履歴（introductions リンク）を製品既定として整理。 |

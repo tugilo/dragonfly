@@ -325,6 +325,7 @@
 | 324 | ウィークリー稿 A〜E を25秒に合わせて少し長くする（147〜157字・シーダーは選択中パターンを維持・ローカル DB 反映） | implement | completed | develop（merge `69e8121db5895fc61424af514cce419323326016`） | 2026-12-17 |
 | 325 | 運営資産を DragonFly の Google アカウントで継承する計画（確定版 2026-12-05 11:36。次は 12/10 LTST） | docs | completed | develop（merge `69e8121db5895fc61424af514cce419323326016`・Drive 未変更） | 2026-12-17 |
 | 326 | 復号不能な AI/Zoom Secret の再保存 500 修正（replaceEncryptedAttribute） | implement | completed | develop（merge `9e72a4d0925e02fbc602b0a052ca43533df54378`） | 2026-12-17 |
+| 327 | リファーラル提案を実践ルールに合わせて SSOT 改定（COMMON §0.9・SPEC-015 §3.4） | docs | completed | develop（merge `94234e926cf180386075816d45923c0774c637f8`） | 2026-12-17 |
 
 ## Statusの値
 - planned     : PLAN作成済み、未着手
