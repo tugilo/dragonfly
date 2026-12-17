@@ -148,7 +148,7 @@ git push origin develop
 
 ## 9. UI 実装時（Cursor 推奨）
 
-- モック SSOT: `http://localhost/mock/religo-admin-mock.html`
+- モック SSOT: `http://localhost:86/mock/religo-admin-mock.html`
 - UI Phase の PLAN に「モック比較: [MOCK_UI_VERIFICATION.md](SSOT/MOCK_UI_VERIFICATION.md)」を記載
 - 実装後: [FIT_AND_GAP_MOCK_VS_UI.md](SSOT/FIT_AND_GAP_MOCK_VS_UI.md) に差分記録
 

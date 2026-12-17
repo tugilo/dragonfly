@@ -2,7 +2,7 @@
 
 **Phase ID:** ONETOONES_P7_DASHBOARD_FIT_AND_GAP（調査・SSOT 化）  
 **目的:** ダッシュボードについて **モック `religo-admin-mock-v2.html` の `#/dashboard`（`#pg-dashboard`）を SSOT** とし、表示の**意味**（何を判断するか）・データ要件・現行実装との差分・埋め方を明文化する。  
-**モック URL / ファイル:** http://localhost/mock/religo-admin-mock-v2.html ／ `www/public/mock/religo-admin-mock-v2.html`  
+**モック URL / ファイル:** http://localhost:86/mock/religo-admin-mock-v2.html ／ `www/public/mock/religo-admin-mock-v2.html`  
 **実装:** `www/resources/js/admin/pages/Dashboard.jsx`、API `GET /api/dashboard/*`、`DashboardService`、`GET /api/dragonfly/members/one-to-one-status`
 
 **関連 SSOT:**

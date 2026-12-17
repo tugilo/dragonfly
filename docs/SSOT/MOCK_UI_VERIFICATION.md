@@ -10,7 +10,7 @@
 
 | 種別 | URL / パス |
 |------|------------|
-| 管理画面モック（メイン） | **URL:** http://localhost/mock/religo-admin-mock.html |
+| 管理画面モック（メイン） | **URL:** http://localhost:86/mock/religo-admin-mock.html |
 | 上記の実体ファイル | `www/public/mock/religo-admin-mock.html` |
 | Members 詳細 Drawer 用 | `www/public/mock/members-mock.html`（Drawer＋タブのレイアウト参照） |
 
@@ -19,7 +19,7 @@
 ## 2. 比較の標準手順
 
 1. **モック**をブラウザで開く（または該当 mock ファイルの該当セクションを読む）。
-2. **実装**をブラウザで開く（例: http://localhost/admin#/members, http://localhost/admin#/meetings）。
+2. **実装**をブラウザで開く（例: http://localhost:86/admin#/members, http://localhost:86/admin#/meetings）。
 3. **画面別チェック項目**（§4）でモックと実装を照合する。
 4. 差分があれば **FIT_AND_GAP_MOCK_VS_UI.md** に記録する。
 5. 修正は **Phase 化**するか、軽微なら **即時修正**する。
@@ -28,8 +28,8 @@
 
 ## 3. ブラウザで左右に並べて比較する手順（推奨）
 
-1. **左タブ:** http://localhost/mock/religo-admin-mock.html  
-2. **右タブ:** http://localhost/admin#/members（または対象画面）  
+1. **左タブ:** http://localhost:86/mock/religo-admin-mock.html  
+2. **右タブ:** http://localhost:86/admin#/members（または対象画面）  
 3. **同一操作**（例: 「詳細」クリック）を両方で行い、Drawer / モーダルの出方・タブ名・ボタン文言を比較する。
 
 ---

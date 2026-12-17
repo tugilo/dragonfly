@@ -2,7 +2,7 @@
 
 **目的:** メニュー（サイドバー）とヘッダー（AppBar）をモックに合わせるための調査結果。実装時の参照用。  
 **SSOT モック:** `www/public/mock/religo-admin-mock-v2.html`  
-**比較 URL:** モック http://localhost/mock/religo-admin-mock-v2.html ／ 実装 http://localhost/admin  
+**比較 URL:** モック http://localhost:86/mock/religo-admin-mock-v2.html ／ 実装 http://localhost:86/admin  
 
 **更新（2026-04-06）:** §4・§5.2 を **現行実装**（カスタム AppBar・`ReligoOwnerProvider`・グローバル Owner）に合わせて追記・修正。[ADMIN_GLOBAL_OWNER_SELECTION.md](ADMIN_GLOBAL_OWNER_SELECTION.md)（SPEC-003）・Phase `ADMIN_GLOBAL_OWNER_SPEC003_DOCS` の記録に整合。
 
@@ -12,9 +12,9 @@
 
 | 種別 | URL / パス |
 |------|------------|
-| モック（v2） | http://localhost/mock/religo-admin-mock-v2.html |
+| モック（v2） | http://localhost:86/mock/religo-admin-mock-v2.html |
 | モックファイル | `www/public/mock/religo-admin-mock-v2.html` |
-| 実装（管理画面） | http://localhost/admin |
+| 実装（管理画面） | http://localhost:86/admin |
 | 実装レイアウト | `www/resources/js/admin/ReligoLayout.jsx` |
 | 実装メニュー | `www/resources/js/admin/ReligoMenu.jsx` |
 
@@ -178,7 +178,7 @@
 
 ### 6.3 実装時の参照
 
-- **モックの見た目:** http://localhost/mock/religo-admin-mock-v2.html を開き、サイドバー・AppBar の構造とスタイルを確認。
+- **モックの見た目:** http://localhost:86/mock/religo-admin-mock-v2.html を開き、サイドバー・AppBar の構造とスタイルを確認。
 - **CSS 変数・クラス:** 本ドキュメント §2・§3 および `religo-admin-mock-v2.html` の `<style>` 内の `#sidebar`, `#appbar`, `.sb-*`, `.ab-*`, `.nav`, `.nav-sub` を参照。
 - **React Admin のカスタム:** 実装では `ReligoLayout` が **`Layout` に `appBar={CustomAppBar}` / `sidebar={CustomSidebar}`** を渡している（§4.1）。追加改修時は `www/resources/js/admin/ReligoLayout.jsx`・`CustomAppBar.jsx`・`CustomSidebar.jsx` を参照。
 

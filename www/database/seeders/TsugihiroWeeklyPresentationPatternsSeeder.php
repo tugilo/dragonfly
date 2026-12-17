@@ -20,9 +20,14 @@ class TsugihiroWeeklyPresentationPatternsSeeder extends Seeder
         }
 
         $patterns = self::patterns();
+        $byId = array_column($patterns, 'body', 'id');
+        $activeId = array_key_exists((string) $member->weekly_presentation_active_id, $byId)
+            ? (string) $member->weekly_presentation_active_id
+            : 'A';
+
         $member->weekly_presentation_patterns = $patterns;
-        $member->weekly_presentation_active_id = 'A';
-        $member->weekly_presentation_body = $patterns[0]['body'];
+        $member->weekly_presentation_active_id = $activeId;
+        $member->weekly_presentation_body = $byId[$activeId];
         $member->save();
     }
 
@@ -39,7 +44,8 @@ class TsugihiroWeeklyPresentationPatternsSeeder extends Seeder
 AI業務改善システム構築の次廣です。
 
 探す・書き写す・確認する。
-私はそれを減らして、時間を取り戻す仕事をしています。
+社内でこの作業に、毎日何時間も使っていませんか。
+私はそれを減らして、本来の仕事に使う時間を取り戻す仕事をしています。
 
 紹介してほしいのは、
 忙しいのに社内の作業に追われている会社と、
@@ -55,11 +61,12 @@ TEXT,
 AI業務改善システム構築の次廣です。
 
 システムエンジニアとして26年。
-パソコンの中のファイルを探して、書き写して、確認する作業を減らしています。
+パソコンの中のファイルを探して、書き写して、確認する。
+この毎日の作業を減らして、本来の仕事に使う時間を取り戻しています。
 
 紹介してほしいのは、
-社内作業に追われる会社と、
-その顧問の士業の方です。
+社内作業に追われている会社と、
+その会社を顧問先に持つ士業の方です。
 
 AI業務改善システム構築の次廣でした。
 TEXT,
@@ -70,8 +77,9 @@ TEXT,
                 'body' => <<<'TEXT'
 AI業務改善システム構築の次廣です。
 
-あの人しか分からない仕事を、
-誰でも追える形にする仕事をしています。
+「この仕事、あの人しか分からない」。
+そんな業務を誰が見ても追える形にして、
+担当者が休んでも止まらない会社にする仕事をしています。
 
 紹介してほしいのは、
 特定の人に業務が集中している会社と、
@@ -86,7 +94,8 @@ TEXT,
                 'body' => <<<'TEXT'
 AI業務改善システム構築の次廣です。
 
-探す・書き写す・確認するを減らして、
+顧問先の社長から「事務作業が回らない」と相談されたことはありませんか。
+私は、探す・書き写す・確認するを減らして、
 顧問先の時間を取り戻す仕事をしています。
 
 紹介してほしいのは、
@@ -102,11 +111,13 @@ TEXT,
                 'body' => <<<'TEXT'
 AI業務改善システム構築の次廣です。
 
-多店舗の注文と顧客情報を一つにまとめ、
+店舗ごとにバラバラな注文と顧客情報を一つにまとめ、
+本部も現場も同じ情報を見られるようにして、
 人を増やさずに回る土台を作っています。
 
 紹介してほしいのは、
-店舗や現場が増えて、社内作業が追いつかない会社です。
+店舗や現場が増えて、社内作業が追いつかない会社と、
+その会社を顧問先に持つ士業の方です。
 
 AI業務改善システム構築の次廣でした。
 TEXT,

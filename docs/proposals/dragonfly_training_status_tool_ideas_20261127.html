@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>トレーニング受講状況シート 追加機能の案 — DragonFly</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm 10mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; color: #1f2933; font-size: 9.6pt; line-height: 1.55; background: #fff; }
+  .page { max-width: 182mm; margin: 0 auto; }
+  @media screen { body { background: #e9edf1; } .page { background: #fff; padding: 14mm; margin: 10mm auto; box-shadow: 0 2px 10px rgba(0,0,0,.12); } }
+  .break { page-break-before: always; }
+
+  header { border-bottom: 3px solid #0f4c81; padding-bottom: 6pt; margin-bottom: 10pt; }
+  header .kicker { font-size: 9pt; color: #52606d; letter-spacing: .05em; }
+  header h1 { font-size: 19pt; margin: 2pt 0 2pt; color: #0f4c81; line-height: 1.3; }
+  header .sub { font-size: 10.5pt; color: #3e4c59; }
+
+  .hero { background: #eef4fa; border-radius: 8pt; padding: 8pt 12pt; margin: 0 0 8pt; }
+  .hero .label { font-size: 9pt; font-weight: 700; color: #0f4c81; }
+  .hero p { margin: 2pt 0 0; font-size: 11.5pt; font-weight: 600; line-height: 1.55; }
+
+  h2 { font-size: 12.5pt; color: #0f4c81; margin: 11pt 0 5pt; padding-left: 7pt; border-left: 5px solid #e0a13b; page-break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin: 0 0 3pt; }
+
+  .idea { border: 1px solid #cbd2d9; border-radius: 8pt; padding: 8pt 10pt 6pt; margin: 0 0 7pt; page-break-inside: avoid; }
+  .idea .head { display: flex; align-items: baseline; gap: 8pt; margin-bottom: 4pt; }
+  .idea .num { flex: none; width: 18pt; height: 18pt; border-radius: 50%; background: #0f4c81; color: #fff; font-weight: 700; font-size: 10pt; display: flex; align-items: center; justify-content: center; }
+  .idea h3 { margin: 0; font-size: 11pt; color: #0f4c81; flex: 1; }
+  .idea .tags { flex: none; display: flex; gap: 4pt; }
+  .tag { font-size: 7.8pt; border-radius: 10pt; padding: 1pt 7pt; font-weight: 700; white-space: nowrap; }
+  .t-s { background: #c6e8cf; color: #1e6b3a; } .t-m { background: #fbe7a1; color: #7a5a00; }
+  .t-k { background: #e3ecf7; color: #0f4c81; }
+  .idea dl { display: grid; grid-template-columns: 22mm 1fr; gap: 2pt 8pt; margin: 0; font-size: 9.1pt; }
+  .idea dt { font-weight: 700; color: #52606d; }
+  .idea dd { margin: 0; }
+
+  .note { background: #fff8ea; border: 1px solid #f0d9a8; border-radius: 8pt; padding: 7pt 10pt; font-size: 9.2pt; page-break-inside: avoid; }
+  .note b { color: #8a5a00; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin: 4pt 0 6pt; }
+  th, td { border: 1px solid #cbd2d9; padding: 5pt 6pt; text-align: left; }
+  th { background: #f2f5f8; font-weight: 600; }
+  .form-box { border: 2px solid #0f4c81; border-radius: 10pt; padding: 10pt 14pt; margin: 4pt 0 8pt; background: #f5f9fd; page-break-inside: avoid; }
+  .form-box .label { font-size: 10.5pt; font-weight: 700; color: #0f4c81; }
+  .form-box .url { display: block; font-size: 15pt; font-weight: 700; color: #1565c0; margin: 4pt 0 6pt; text-decoration: none; }
+  .form-box p { margin: 0; font-size: 9.2pt; }
+
+  footer { margin-top: 6pt; font-size: 8.3pt; color: #7b8794; border-top: 1px solid #cbd2d9; padding-top: 4pt; display: flex; justify-content: space-between; }
+  .toolbar { position: fixed; right: 12px; top: 12px; }
+  .toolbar button { font: inherit; font-size: 12px; padding: 6px 12px; border-radius: 6px; border: 1px solid #0f4c81; background: #0f4c81; color: #fff; cursor: pointer; }
+  @media print { .toolbar { display: none; } .page { padding: 0; margin: 0; box-shadow: none; max-width: none; } }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">PDF に保存 / 印刷</button></div>
+<div class="page">
+
+<header>
+  <div class="kicker">BNI DragonFly ／ ご意見をいただくための案（2026年11月27日）</div>
+  <h1>トレーニング受講状況シート 追加機能の案</h1>
+  <div class="sub">「あったらいいな」を6つ挙げました。欲しいものを教えてください</div>
+</header>
+
+<div class="hero">
+  <div class="label">お願い</div>
+  <p>いま試作しているトレーニング受講状況シートに、次の機能を足すことを考えています。まだどれも作っていません。使ってみた感想とあわせて、「これはあると嬉しい」「これはいらない」を教えてください。</p>
+</div>
+
+<p>選ぶときの基準は、<b>トレーニングでの学びと出会いが続くこと</b>、そして<b>メンバー同士の 1to1 やつながりが増えること</b>です。便利になるだけのものではなく、何が変わるか・誰の手間が減るかも書いています。</p>
+
+<h2>追加機能の案</h2>
+
+<div class="idea">
+  <div class="head"><div class="num">1</div><h3>同じ回に行く人が分かる</h3><div class="tags"><span class="tag t-k">1to1</span><span class="tag t-s">作る手間: 小</span></div></div>
+  <dl>
+    <dt>どんな機能</dt><dd>スマホ画面で研修を選ぶと、同じ日程を「予定」で入れているメンバーが表示されます。</dd>
+    <dt>何が変わる</dt><dd>「一緒に受けよう」と誘い合えます。受講の前後がそのまま 1to1 のきっかけになり、チャプター内のつながりが深まります。</dd>
+  </dl>
+</div>
+
+<div class="idea">
+  <div class="head"><div class="num">2</div><h3>今週受講した人の一覧（定例会での賞賛用）</h3><div class="tags"><span class="tag t-k">賞賛</span><span class="tag t-s">作る手間: 小</span></div></div>
+  <dl>
+    <dt>どんな機能</dt><dd>直近7日間に受講日が入った人と研修名を、別のタブに自動で並べます。</dd>
+    <dt>何が変わる</dt><dd>トレーニング担当が、定例会でそのまま読み上げて賞賛できます。</dd>
+    <dt>減らせること</dt><dd>担当が「最近受けた人」を聞いて回る作業。</dd>
+  </dl>
+</div>
+
+<div class="idea">
+  <div class="head"><div class="num">3</div><h3>次に受けるおすすめの表示</h3><div class="tags"><span class="tag t-k">新メンバー</span><span class="tag t-m">作る手間: 中</span></div></div>
+  <dl>
+    <dt>どんな機能</dt><dd>スマホ画面の上部に、おすすめの受講順と入会からの日数をもとに「次はこれがおすすめ」を1つ出します。</dd>
+    <dt>何が変わる</dt><dd>入会1年目のメンバーが迷わずグラデュエートへ進めます。「次に何を受ければいい？」と聞かなくても分かります。</dd>
+    <dt>決めること</dt><dd>おすすめの順番のルール。</dd>
+  </dl>
+</div>
+
+<div class="idea">
+  <div class="head"><div class="num">4</div><h3>次回開催をカレンダーに登録するボタン</h3><div class="tags"><span class="tag t-k">受けそびれ防止</span><span class="tag t-s">作る手間: 小</span></div></div>
+  <dl>
+    <dt>どんな機能</dt><dd>次回開催の日程の横に「カレンダーに追加」を付け、Google カレンダーにそのまま登録できるようにします。</dd>
+    <dt>何が変わる</dt><dd>申し込んだのに忘れて受けそびれる、が減ります。</dd>
+  </dl>
+</div>
+
+<div class="idea">
+  <div class="head"><div class="num">5</div><h3>チャプター全体のまとめ（BOD 向け）</h3><div class="tags"><span class="tag t-k">運営</span><span class="tag t-s">作る手間: 小</span></div></div>
+  <dl>
+    <dt>どんな機能</dt><dd>グリーンの割合、研修ごとの受講率、グラデュエート・ファシリテーター達成者の数を1枚のタブで見られるようにします。名前は出さず、全体の数字だけにします。</dd>
+    <dt>何が変わる</dt><dd>BOD でトレーニングの状況を数字で話せます。</dd>
+    <dt>減らせること</dt><dd>報告のために一人ずつ数える作業。</dd>
+  </dl>
+</div>
+
+<div class="idea">
+  <div class="head"><div class="num">6</div><h3>新メンバーの「まだ時期ではない」表示</h3><div class="tags"><span class="tag t-k">新メンバー</span><span class="tag t-m">作る手間: 中</span></div></div>
+  <dl>
+    <dt>どんな機能</dt><dd>推奨の受講時期（例: ベーシックは入会6か月以内）より前の研修は、グレーではなく別の色で見せます。</dd>
+    <dt>何が変わる</dt><dd>新メンバーの行がグレーだらけにならず、プレッシャーを与えません。</dd>
+    <dt>決めること</dt><dd>研修ごとの推奨時期。</dd>
+  </dl>
+</div>
+
+<div class="note">
+  <p style="margin:0 0 4pt"><b>あえて入れていないもの</b></p>
+  <ul style="margin:0">
+    <li><b>自動のリマインド通知:</b> 催促に感じられやすいため入れません。</li>
+    <li><b>受講数のランキング:</b> 比べ合いになるため入れません。</li>
+  </ul>
+  <p style="margin:4pt 0 0">トレーニングは義務ではなく権利です。色は評価ではなく、受けるかどうか・いつ受けるかは本人が決める、という考え方は変えません。</p>
+</div>
+
+<h2>ご意見をお聞かせください</h2>
+<div class="form-box">
+  <div class="label">回答はこちらのフォームから（2分ほど・スマホから回答できます）</div>
+  <a class="url" href="https://forms.gle/qsqVDd7aPLs2LqS47">https://forms.gle/qsqVDd7aPLs2LqS47</a>
+  <p>それぞれの案を「ぜひ欲しい／あると嬉しい／なくてよい」から選んでいただきます。一番欲しいものの理由や、そのほかのアイデア、今のシートで分かりにくかったところも書けます。お名前は任意です。</p>
+</div>
+
+<h2>今のシートで使ってみてほしいこと</h2>
+<ul>
+  <li>受講した日を、自分の行に入れてみる（パソコンでもスマホでも）。</li>
+  <li>申し込んだ研修があれば、先に日付を入れて「予定」（ブルー）になるか見てみる。</li>
+  <li>2行目の次回開催をタップして、申込ページが開くか試してみる。</li>
+</ul>
+<p>分かりにくかったところ、入力しづらかったところも、あわせてフォームで教えてください。</p>
+
+<footer>
+  <span>BNI DragonFly ／ トレーニング受講状況シート（試作版）追加機能の案</span>
+  <span>作成: 次廣 淳</span>
+</footer>
+
+</div>
+</body>
+</html>

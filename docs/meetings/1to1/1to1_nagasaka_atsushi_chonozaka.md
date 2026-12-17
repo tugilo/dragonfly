@@ -35,9 +35,9 @@ religo_introducer_member_id: 279
 religo_category_id: 418
 religo_participant_id: 1875
 religo_meeting_id: 40
-religo_one_to_one_id: null
-religo_one_to_one_id_session1: null
-session1_status: planned
+religo_one_to_one_id: 208
+religo_one_to_one_id_session1: 208
+session1_status: completed
 counterparty_email: "selfishkabel@gmail.com"
 counterparty_phone_ncas: "090893063690"
 counterparty_phone_public: "090-8930-6369"
@@ -347,7 +347,7 @@ OEM を選んだとき:
 
 ## ■ 1to1履歴
 
-### 【第1回】2026-09-29（火）JST 19:00–TODO — 予定
+### 【第1回】2026-09-29（火）JST 19:00–TODO — 実施（Zoom で開催を確認・議事録は未記入）
 
 #### 基本情報
 
@@ -355,7 +355,7 @@ OEM を選んだとき:
 - **実施方法:** TODO
 - **参加者:** 長坂 篤、次廣 淳
 - **紹介:** 佐藤 久
-- **Religo:** `members.id=355`。`one_to_ones.id` **未採番**（本日分の行なし。新規行禁止）
+- **Religo 1to1 レコード:** `one_to_ones.id` = **208**（zoom・Zoom `89648778212` の保留中の取込候補を 2026-11-13 に登録。Zoom 側で実施済み。相手 `members.id=355`）
 - **目的:** 協業の型を1つにする。入会クローズはしない
 
 #### 話した内容（重要）

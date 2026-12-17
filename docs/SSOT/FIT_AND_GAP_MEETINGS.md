@@ -1,8 +1,8 @@
 # フィット＆ギャップ：Meetings 画面（モック vs 実装）
 
 **調査日:** 2026-03-17  
-**モック（SSOT）:** http://localhost/mock/religo-admin-mock-v2.html#/meetings  
-**実装:** http://localhost/admin#/meetings  
+**モック（SSOT）:** http://localhost:86/mock/religo-admin-mock-v2.html#/meetings  
+**実装:** http://localhost:86/admin#/meetings  
 
 本ドキュメントは Meetings ページに特化した調査結果である。全体のフィット＆ギャップは [FIT_AND_GAP_MOCK_VS_UI.md](FIT_AND_GAP_MOCK_VS_UI.md) を参照。
 

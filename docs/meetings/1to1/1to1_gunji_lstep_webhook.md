@@ -66,6 +66,7 @@ source_profile_url: "https://ne001.ncas.jp/bni_meibo/viewsheets.php?id=b0U5U21JR
 
 ## ■ サマリー（最新状況）
 
+- **おつなぎ打診（2026-12-10）:** OuVrir の **土谷 剛**さん（クロスリンク／MEO・AIO）へ紹介予定。了承取り文は [`1to1_tsuchiya_tsuyoshi_crosslink.md`](1to1_tsuchiya_tsuyoshi_crosslink.md) に作成・**未送信**。了承前にグループは作らない。
 - **最新は第3回 2026-09-11 JST 14:00–15:00。** 渡邊真大さん（プライスマイル）の出張買取デジタル契約システムの相談に、軍司さん・次廣が同席した3者。本文の正は [`1to1_watanabe_mao_prismile.md`](1to1_watanabe_mao_prismile.md)。
 - 渡邊さんの仕組みは契約書を LINE 送付し、**登録率100%**。公式アカウント構築は軍司さんの領域。改善後の再デモで、LINE登録顧客を軍司さん側へ流すコラボを続ける。
 - 2026-03-30 JST 15:30-16:30 に初回121を実施し、軍司さんのLINE公式アカウント運用代行と、次廣のAI活用業務改善システム構築の親和性を確認した。

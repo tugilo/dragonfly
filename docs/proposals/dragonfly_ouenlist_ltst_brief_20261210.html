@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>応援したい人リスト — 出会いを紹介とビジターにつなげる — DragonFly LTST</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm 10mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; color: #1f2933; font-size: 9.6pt; line-height: 1.55; background: #fff; }
+  .page { max-width: 182mm; margin: 0 auto; }
+  @media screen { body { background: #e9edf1; } .page { background: #fff; padding: 14mm; margin: 10mm auto; box-shadow: 0 2px 10px rgba(0,0,0,.12); } }
+  .break { page-break-before: always; }
+
+  header { border-bottom: 3px solid #0f4c81; padding-bottom: 6pt; margin-bottom: 10pt; }
+  header .kicker { font-size: 9pt; color: #52606d; letter-spacing: .05em; }
+  header h1 { font-size: 17.5pt; margin: 2pt 0 2pt; color: #0f4c81; line-height: 1.3; }
+  header .sub { font-size: 10pt; color: #3e4c59; }
+
+  .hero { background: #eef4fa; border-radius: 8pt; padding: 8pt 12pt; margin: 0 0 8pt; }
+  .hero .label { font-size: 9pt; font-weight: 700; color: #0f4c81; }
+  .hero p { margin: 2pt 0 0; font-size: 11.2pt; font-weight: 600; line-height: 1.55; }
+
+  h2 { font-size: 12.5pt; color: #0f4c81; margin: 10pt 0 5pt; padding-left: 7pt; border-left: 5px solid #e0a13b; page-break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin: 0 0 3pt; }
+
+  .flow {
+    border: 1px solid #cbd2d9; border-radius: 8pt; padding: 8pt 10pt; margin: 4pt 0 8pt;
+    background: #f7fafc; page-break-inside: avoid;
+  }
+  .flow-row { display: flex; align-items: center; gap: 5pt; flex-wrap: wrap; font-size: 8.6pt; }
+  .flow-box {
+    border: 1px solid #7eb6d9; border-radius: 6pt; padding: 5pt 7pt; background: #fff;
+    font-weight: 600; color: #0f4c81;
+  }
+  .flow-box.accent { background: #e6f4ea; border-color: #68b38a; }
+  .flow-box.warn { background: #fff8ea; border-color: #e0a13b; }
+  .flow-arrow { color: #7b8794; font-weight: 700; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6pt; margin: 4pt 0 8pt; }
+  .pill {
+    border-radius: 999pt; padding: 4pt 10pt; font-size: 8.8pt; font-weight: 600;
+    border: 1px solid #c5d6e8; background: #f0f7fc; color: #334e68;
+  }
+
+  table.effect { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4pt 0 6pt; }
+  table.effect th { background: #0f4c81; color: #fff; text-align: left; padding: 4pt 6pt; }
+  table.effect td { border: 1px solid #cbd2d9; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  table.effect td:first-child { font-weight: 700; color: #0f4c81; white-space: nowrap; width: 20%; }
+
+  .note { background: #fff8ea; border: 1px solid #f0d9a8; border-radius: 8pt; padding: 7pt 10pt; font-size: 9.2pt; page-break-inside: avoid; }
+  .note b { color: #8a5a00; }
+  .note.teal { background: #eef8f4; border-color: #9fd4b8; }
+  .note.teal b { color: #1e6b3a; }
+
+  footer { margin-top: 6pt; font-size: 8.3pt; color: #7b8794; border-top: 1px solid #cbd2d9; padding-top: 4pt; display: flex; justify-content: space-between; gap: 8pt; }
+  footer a { color: #0f4c81; word-break: break-all; }
+  .toolbar { position: fixed; right: 12px; top: 12px; }
+  .toolbar button { font: inherit; font-size: 12px; padding: 6px 12px; border-radius: 6px; border: 1px solid #0f4c81; background: #0f4c81; color: #fff; cursor: pointer; }
+  @media print { .toolbar { display: none; } .page { padding: 0; margin: 0; box-shadow: none; max-width: none; } }
+</style>
+</head>
+<body>
+<div class="toolbar"><button type="button" onclick="window.print()">PDF に保存 / 印刷</button></div>
+<div class="page">
+
+<header>
+  <div class="kicker">BNI DragonFly ／ LTST ご相談用（2026年12月10日）</div>
+  <h1>応援したい人リスト — 出会いを紹介とビジターにつなげる</h1>
+  <div class="sub">メンバーが書いた「つながりたい人」を横断して探し、紹介やビジター招待につなげる。</div>
+</header>
+
+<div class="hero">
+  <div class="label">ひとことで言うと</div>
+  <p>応援したい人リストは、メンバーが書いた「つながりたい人」をチームで見つけ合い、声かけからビジター参加やリファーラルにつなげるための共有資産です。書いて終わりにせず、使い続けることで、次の期にも自然に引き継ぎます。</p>
+</div>
+
+<div class="note teal" style="margin-bottom:8pt">
+  <p style="margin:0"><b>11期の位置づけ:</b> メンバーへの主なメッセージは「1to1を徹底する」です。上質な1to1とは、欲しい相手や紹介のされ方を考えて PDCA を回すことです。リストはその材料であり、横断検索を使うと、その材料をチーム全体で生かせます。40人を埋めること自体はゴールではありません。</p>
+</div>
+
+<h2>1. 何のためのリストか</h2>
+<table class="effect">
+  <thead><tr><th>観点</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>対象</td><td>すでに会った人だけでなく、ビジターになりうる人や、これからの DragonFly を一緒に作っていける人。チャプターにとっての<b>宝</b>です。</td></tr>
+    <tr><td>中身</td><td>「この人とつながりたい」「こういう紹介が欲しい」という、メンバー一人ひとりの希望。</td></tr>
+    <tr><td>価値</td><td>一人の頭の中や個人のファイルに閉じず、チームで見つけて声をかけられること。</td></tr>
+    <tr><td>引き継ぎ</td><td>誰か一人が全員分を更新する運用にはしません。各自が自分のタブを更新し、ファイルはチャプターのものとして残します。</td></tr>
+  </tbody>
+</table>
+
+<h2>2. 使い方の流れ</h2>
+<div class="flow">
+  <div class="flow-row">
+    <span class="flow-box">こういう人と<br>つながりたい</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-box warn">横断検索<br><span style="font-weight:400;font-size:8pt">業種つながり検索（GAS）</span></span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-box">候補を<br>一覧で表示</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-box accent">書いたメンバーに<br>声をかける</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-box accent">ビジター参加<br>またはリファーラル</span>
+  </div>
+  <p style="margin:6pt 0 0;font-size:8.5pt;color:#52606d">検索は「調べて終わり」ではなく、声かけからビジター参加・リファーラルまでがセットです。</p>
+</div>
+
+<p>例: 「造園の会社とつながりたい」と思ったら、検索で「造園」と入れます。リストに造園の方を書いているメンバーが分かるので、その人に「この方とつながりたいのですが」と相談し、ビジター招待や紹介につなげます。</p>
+
+<div class="pill-row">
+  <span class="pill">宝を眠らせない</span>
+  <span class="pill">管理役を置かない</span>
+  <span class="pill">検索 → 声かけ → 紹介・ビジター</span>
+  <span class="pill">ファイルは1つ・次の期へ残す</span>
+</div>
+
+<div class="break"></div>
+
+<h2>3. いまの状態と、試作しているしくみ</h2>
+<table class="effect">
+  <thead><tr><th>区分</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>いまの正本</td><td><a href="https://docs.google.com/spreadsheets/d/1ZDG5Be6oxzp1RqwtghTu5ncn58OvfKBkNWn_kGo92X4/edit">★DragonFly 40人リスト</a>。入会・退会のたびに、まとめの行と個人タブを<b>手で追加・削除</b>しています。オーナーは個人のアカウントです。</td></tr>
+    <tr><td>試作（自動同期）</td><td>tugilo のアカウントで作った<a href="https://docs.google.com/spreadsheets/d/1HY1z_HWZSIO5KBu4QDPyVxhlYjtjNy3DCK_kZBwghJs/edit">応援したい人リスト</a>。名簿マスター（VICE「メンバー」）から10分ごとに顔ぶれを取り込み、入会で個人タブを追加、退会で内容を保管してから削除します。入退会の前には自動でバックアップを取ります。受講管理シートと同じ型です。</td></tr>
+    <tr><td>横断検索</td><td>業種のキーワードで、全員の個人タブとまとめの希望文から候補を表示します。リスト本体には書き込みません。スマホでも見やすい表示です。いまは試作版のリストを読んでいます。</td></tr>
+  </tbody>
+</table>
+
+<h2>4. 使われなくならないために、避けること</h2>
+<ul>
+  <li>期ごとにファイルを作り直し、URL と中身が散らばること。</li>
+  <li>オーナーが個人のままで、担当が代わると止まること。</li>
+  <li>誰か一人が全員分のタブを更新すること（自然に引き継がれる形とは逆です）。</li>
+  <li>検索が便利になるだけで、声かけ・紹介・ビジター招待につながらないこと。</li>
+</ul>
+
+<h2>5. 今日 LTST で相談して決めたいこと</h2>
+<ul>
+  <li><b>使い方:</b> 「検索 → 声かけ → ビジター参加・リファーラル」を、11期の基本の使い方としてよいか。</li>
+  <li><b>正本:</b> いまの手動運用のファイルを続けるか、自動同期の試作版に切り替えるか。</li>
+  <li><b>引き継ぎ:</b> 運営資産の棚卸しに本ファイルを含めるか。オーナーを DragonFly の Google アカウントへ移す時期。</li>
+  <li><b>公開範囲:</b> 編集できる人（本人・役職）と、横断検索を使える人の範囲。</li>
+  <li><b>伝え方:</b> 個人タブの更新をメンバーに、義務ではなく「次の紹介の種」としてどう伝えるか。</li>
+  <li><b>今日しないこと:</b> オーナー変更、権限の一括変更、ファイルの削除。</li>
+</ul>
+
+<div class="note">
+  <p style="margin:0"><b>オーナーの移管は、本日の「運営資産の継承」の合意のあと</b>、影響の小さいものから進めます。自動同期の試作は、tugilo のアカウントで動作を確認済みです。</p>
+</div>
+
+<footer>
+  <span>正本: <a href="https://docs.google.com/spreadsheets/d/1ZDG5Be6oxzp1RqwtghTu5ncn58OvfKBkNWn_kGo92X4/edit">40人リスト</a> ／ 試作: <a href="https://docs.google.com/spreadsheets/d/1HY1z_HWZSIO5KBu4QDPyVxhlYjtjNy3DCK_kZBwghJs/edit">応援したい人リスト</a> ／ 検索: <a href="https://script.google.com/a/macros/tugilo.com/s/AKfycbzraGhYeP5vlk8fdBvZQY3NKGqPmsbM4q3HsozfwPgctU7dmiJGtJpG_-Acsffkj09l/exec">業種つながり検索</a></span>
+  <span>作成: 次廣 淳</span>
+</footer>
+
+</div>
+</body>
+</html>

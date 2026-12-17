@@ -17,7 +17,7 @@ BNI DragonFly チャプター向け Religo SONAE PoC の導入・訓練・L2 自
 
 | 項目 | 内容 |
 |------|------|
-| 環境 | Religo 管理画面 `http://localhost/admin#/sonae/*`（本番は各環境 URL） |
+| 環境 | Religo 管理画面 `http://localhost:86/admin#/sonae/*`（本番は各環境 URL） |
 | L1 | 手動訓練・LINE 回答・集計（Phase 246–248 完了） |
 | L2 | JMA fixture 取得・発報条件・自動発報（Phase 249–251 完了） |
 | 通知対象 | **LINE 友だち紐付け済みメンバーのみ**（§5.5） |

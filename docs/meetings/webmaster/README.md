@@ -71,7 +71,12 @@ webmaster_<topic>_YYYYMMDD.md
 | [webmaster_term11_ltst_report_20261020.md](webmaster_term11_ltst_report_20261020.md) | **LTST 報告・相談**（10/20週・未送信）。BOR 講座／感想 2人固定 |
 | [webmaster_term11_bor_training_20261020.md](webmaster_term11_bor_training_20261020.md) | **BOR 作成講座 議事録**（2026-10-20・軍司さん）。Religo `meetings.id` 49 |
 | [webmaster_term11_roles_20261027.md](webmaster_term11_roles_20261027.md) | **10/27 担当表**（2026-10-24・未送信）。BOR 米澤／軍司 |
-
+| [webmaster_term11_roles_20261117.md](webmaster_term11_roles_20261117.md) | **11/17 担当表**（2026-11-16・未送信）。BOR 米澤／竹村 |
+| [webmaster_term11_invite_okura_20261201.md](webmaster_term11_invite_okura_20261201.md) | **大倉さんお声がけ**（2026-12-01・未送信） |
+| [webmaster_passport_script.md](webmaster_passport_script.md) | **新入会向け Webマスター・パスポート台本（正本）**（2026-12-07）。Canva 11期・稲葉／岡治の実施を反映 |
+| [webmaster_term11_roles_20261208.md](webmaster_term11_roles_20261208.md) | **12/8 モメンタム**（BORのみ・未送信） |
+| [webmaster_region_tne_yokogushi_20261117.md](webmaster_region_tne_yokogushi_20261117.md) | **東京NEリージョン Webマス横串 MTG（11月）議事録**（2026-11-17 12:15–13:00・毎月第3火曜）。次回 12/15 は OCC 合同 |
+| [webmaster_term11_successor_yokoyama_20261116.md](webmaster_term11_successor_yokoyama_20261116.md) | **太田さん退会・横山さん打診**（2026-11-16・未送信） |
 ## 関連
 
 - 倉持 賢一 との 1to1 履歴: [`../1to1/1to1_kuramoto_kenichi_webmaster.md`](../1to1/1to1_kuramoto_kenichi_webmaster.md)
