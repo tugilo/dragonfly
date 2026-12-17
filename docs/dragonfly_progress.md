@@ -8,7 +8,8 @@
 
 | 日付 | Phase / 内容 |
 |------|----------------|
-| 2026-12-17 17:35 JST | **Phase 328 + 322（implement・ブランチ上完了）:** リファーラル §0.9 実装（Normalizer・紹介者解決・`via_referrer_to_member`・AI/UI）。Zoom 照合 `ZoomMemberResolver`・ピッカー空白正規化。`php artisan test` 636 passed、`npm run build` OK。merge は依頼後。ブランチ `feature/phase328-referral-suggestion-practice`。 |
+| 2026-12-17 17:38 JST | **Phase 328 + 322 → develop:** リファーラル §0.9 実装と Zoom 照合改善を merge。merge `b30f176bdc729cc7ab22d3f943f27870a62b8b01`。636 tests passed。`origin/develop` push 済み。 |
+| 2026-12-17 17:35 JST | **Phase 328 + 322（implement）:** リファーラル §0.9・Zoom `ZoomMemberResolver`・ピッカー。636 tests / build OK。 |
 | 2026-12-17 17:24 JST | **Phase 327 → develop:** リファーラル提案 SSOT を実践ルールに改定（COMMON §0.9・SPEC-015 §3.4・Fit&Gap）。merge `94234e926cf180386075816d45923c0774c637f8`。main は約5分後。実装は Phase 328 案。 |
 | 2026-12-17 17:22 JST | **Phase 327（docs）:** リファーラル提案を次廣さんの実践に合わせて SSOT 改定。COMMON §0.9（他チャプター→自章 1+／ゲスト→紹介者経由／紹介者除外）。Fit&Gap・SPEC-015 §3.4。 |
 | 2026-12-17 16:59 JST | **Phase 326 → develop:** 復号不能 AI/Zoom Secret の再保存 500 を修正（`replaceEncryptedAttribute`）。merge `9e72a4d0925e02fbc602b0a052ca43533df54378`。627 tests passed。main は約5分後に反映予定。 |

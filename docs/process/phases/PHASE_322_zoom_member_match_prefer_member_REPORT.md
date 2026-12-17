@@ -1,7 +1,7 @@
 # Phase 322 REPORT — Zoom 相手照合改善
 
 - **Phase Type:** implement
-- **Status:** 実装完了（`feature/phase328-referral-suggestion-practice` 上で同梱。専用ブランチ分割・merge は依頼後）
+- **Status:** completed（328 と同梱で develop merge 済み）
 - **Related SSOT:** SPEC-012
 
 ## 結果
@@ -12,4 +12,12 @@
 
 ## Merge Evidence
 
-（develop merge 実施後に追記）
+- merge commit id: `b30f176bdc729cc7ab22d3f943f27870a62b8b01`（Phase 328 と同一 merge）
+- source branch: `feature/phase328-referral-suggestion-practice`
+- target branch: `develop`
+- phase type: implement
+- related ssot: SPEC-012 §5.5
+- test result: 636 passed（merge 後 develop で実行）
+- scope check: OK
+- ssot check: OK
+- dod check: OK
