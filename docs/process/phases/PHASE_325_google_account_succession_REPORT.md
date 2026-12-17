@@ -53,18 +53,17 @@ docs フェーズのため `php artisan test` は未実施。
 
 ## Merge Evidence
 
-未実施。作業ツリーは phase324 のブランチ上にあり、本 Phase 用ブランチは切っていない。
-
 | 項目 | 内容 |
 |------|------|
-| merge commit id | 未実施 |
-| source branch | 未作成 |
+| merge commit id | `69e8121db5895fc61424af514cce419323326016` |
+| source branch | `feature/phase324-weekly-presentation-25s-lengthen`（本 Phase 専用ブランチは未作成。同ブランチで develop へ取り込み） |
 | target branch | develop |
 | phase id | 325 |
 | phase type | docs |
 | related ssot | 製品 SPEC は対象外。運営思想の属人化削減 |
-| test command | スキップ（docs） |
-| test result | スキップ |
+| test command | スキップ（docs）。同 merge 内の implement 分は `php artisan test` 625 passed |
+| test result | スキップ（docs） |
 | scope check | OK |
 | ssot check | OK |
 | dod check | OK |
+| recorded_at | 2026-12-17 15:00 JST |

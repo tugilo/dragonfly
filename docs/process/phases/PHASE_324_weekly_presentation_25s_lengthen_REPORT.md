@@ -31,14 +31,27 @@ Dashboard ウィークリータブの A〜E を、空白除き110〜127字から
 
 ## 残課題
 
-- 本番 DB への反映は未実施（db-push は人間承認が必要）。
-- commit / merge / push は未実施。`docs/INDEX.md`・`docs/dragonfly_progress.md` に別件の未コミット差分が混在しているため、取り込み方を次廣さんに確認する。
+- 本番 Dashboard へのウィークリー稿反映は、シーダー再実行または本番 DB 操作が別途必要（本 merge の sync SQL に含まれるかは運用で確認）。
 
 ## Merge Evidence
 
-未記録（commit / merge 後に追記）。
+| 項目 | 内容 |
+|------|------|
+| merge commit id | `69e8121db5895fc61424af514cce419323326016` |
+| source branch | `feature/phase324-weekly-presentation-25s-lengthen` |
+| target branch | develop |
+| phase id | 324 |
+| phase type | implement（同ブランチに Phase 325 docs・11〜12月議事録・DB sync も含む） |
+| related ssot | SPEC-004 |
+| test command | `php artisan test` |
+| test result | 625 passed / 2304 assertions |
+| changed files | 143（merge 全体。Phase 324 本体は下記） |
+| scope check | OK |
+| ssot check | OK |
+| dod check | OK |
+| recorded_at | 2026-12-17 15:00 JST |
 
-### changed files（Phase 324）
+### changed files（Phase 324 本体）
 
 ```
 docs/INDEX.md

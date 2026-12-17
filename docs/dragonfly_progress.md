@@ -8,6 +8,7 @@
 
 | 日付 | Phase / 内容 |
 |------|----------------|
+| 2026-12-17 15:00 JST | **Phase 324/325 → develop:** `feature/phase324-weekly-presentation-25s-lengthen` を merge（`69e8121db5895fc61424af514cce419323326016`）。ウィークリー稿25秒対応・Googleアカウント継承計画・11〜12月の1to1/定例会/提案資料・PORT 86・sync SQL。625 tests passed。 |
 | 2026-12-17 14:52 JST | **Zoom空重複の1to1/メンバー統合→本番反映:** notes付きを残し空の Zoom 行を削除。`#236`→`#228`（熊野）、`#237`→`#227`／`#242`→`#224`（岡治）、`#239`→`#226`（高橋）。UUID を残す行へ移し zmi を付け替え。メンバーも `#487`→`#484`、`#436`→`#469`、`#352`→`#377` を統合。同日重複 0。stage⇔本番一致。admin 200。backup `backups/prod_20261217_145212.sql`。高橋ゲスト `#375`・稲葉 `#464`/`#470` は未着手。 |
 | 2026-12-17 14:46 JST | **本番→ローカル同期:** 比較の結果、push後に本番側が進んでいた（members 485→488、one_to_ones 230→244、zoom_imports 270→297）。`make db-pull TARGET=prod` でローカルを本番に合わせ、件数一致を確認。`www/database/sync/dragonfly.sql` 再エクスポート済み。注意: 熊野朝仁が `members.id=484`（manual・`#228`）と `#487`（Zoom・`#236` 同日）で重複。 |
 | 2026-12-17 14:22 JST | **1to1 notes ローカル差分取込→本番反映:** dry-runで実質差分を洗い出し。本編のみ取込（`#225` 土谷・`#198` 松永・`#130` 米澤第2回ほか軽微）。木村国宝社の requirements/hearing 補足は legacy 上書きリスクのため除外。625 tests passed → `make db-export` → `make db-push TARGET=prod`（backup `backups/prod_20261217_142244.sql`）。砂山 `#230`・朽木 `#229`・熊野 `#228` 等の直近121も本番へ。 |

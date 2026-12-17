@@ -322,8 +322,8 @@
 | 321 | members に退会日 `left_at` を追加（migration・Model・API `exclude_left`・DATA_MODEL） | implement | completed | develop（merge `27b87db511ff70d6faaf0065ca021cbf88be68ef`） | 2026-10-27 |
 | 322 | Zoom 取込の相手照合で入会後のメンバー行を優先（氏名の空白正規化・同名時の優先順位） | implement | planned | feature/phase322-zoom-member-match（未作成） | 2026-11-05 |
 | 323 | 1to1 の登録経路を Zoom 取込と手動登録の2つとし、ID の正を `one_to_ones.id` と明記（衝突しない仕組みの調査・ギャップ G1〜G6 記録） | docs | completed | develop（merge `1f872c1ab392bb5a819c56d53029670b0532dc51`） | 2026-11-06 |
-| 324 | ウィークリー稿 A〜E を25秒に合わせて少し長くする（147〜157字・シーダーは選択中パターンを維持・ローカル DB 反映） | implement | in_progress | feature/phase324-weekly-presentation-25s-lengthen（commit 未） | 2026-11-17 |
-| 325 | 運営資産を DragonFly の Google アカウントで継承する計画（確定版 2026-12-05 11:36。次は 12/10 LTST） | docs | completed | ブランチ未作成。merge 未実施。Drive 未変更 | 2026-12-05 |
+| 324 | ウィークリー稿 A〜E を25秒に合わせて少し長くする（147〜157字・シーダーは選択中パターンを維持・ローカル DB 反映） | implement | completed | develop（merge `69e8121db5895fc61424af514cce419323326016`） | 2026-12-17 |
+| 325 | 運営資産を DragonFly の Google アカウントで継承する計画（確定版 2026-12-05 11:36。次は 12/10 LTST） | docs | completed | develop（merge `69e8121db5895fc61424af514cce419323326016`・Drive 未変更） | 2026-12-17 |
 
 ## Statusの値
 - planned     : PLAN作成済み、未着手
