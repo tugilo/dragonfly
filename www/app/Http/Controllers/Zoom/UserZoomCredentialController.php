@@ -51,11 +51,12 @@ class UserZoomCredentialController extends Controller
         if (array_key_exists('is_active', $validated)) {
             $cred->is_active = (bool) $validated['is_active'];
         }
+        // 復号不能な既存 Secret があっても再保存できるよう replaceEncryptedAttribute を使う。
         if (! empty($validated['client_secret'])) {
-            $cred->client_secret = $validated['client_secret'];
+            $cred->replaceEncryptedAttribute('client_secret', $validated['client_secret']);
         }
         if (! empty($validated['webhook_secret_token'])) {
-            $cred->webhook_secret_token = $validated['webhook_secret_token'];
+            $cred->replaceEncryptedAttribute('webhook_secret_token', $validated['webhook_secret_token']);
         }
         $cred->save();
 
