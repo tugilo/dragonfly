@@ -108,7 +108,17 @@ function AiSettingsCard({ notify }) {
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
-                notify(data.message || '保存に失敗しました', 'error');
+                const detail =
+                    data.errors?.api_key?.[0] ||
+                    data.errors?.model?.[0] ||
+                    data.errors?.provider?.[0] ||
+                    data.message;
+                notify(
+                    detail && detail !== 'Server Error'
+                        ? detail
+                        : '保存に失敗しました。API キーを再入力して再度お試しください。',
+                    'error'
+                );
                 return;
             }
             setApiKey('');

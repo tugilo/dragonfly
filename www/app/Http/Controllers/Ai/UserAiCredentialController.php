@@ -63,8 +63,9 @@ class UserAiCredentialController extends Controller
             $cred->is_active = (bool) $validated['is_active'];
         }
         // api_key は値が来たときのみ更新（空送信で既存を消さない）。
+        // 復号不能な既存キーがあっても再保存できるよう replaceEncryptedAttribute を使う。
         if (! empty($validated['api_key'])) {
-            $cred->api_key = $validated['api_key'];
+            $cred->replaceEncryptedAttribute('api_key', $validated['api_key']);
         }
         $cred->save();
 
