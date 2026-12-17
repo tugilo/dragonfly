@@ -68,11 +68,11 @@ OAuth アプリは1つで、**各ユーザーは自分の Zoom アカウント�
 
 ## 2. ローカル用 HTTPS トンネル
 
-Zoom の OAuth Redirect / Webhook は **HTTPS 必須**。ローカル（`http://localhost`）には ngrok 等でトンネルを張る。
+Zoom の OAuth Redirect / Webhook は **HTTPS 必須**。ローカル（`http://localhost:86`）には ngrok 等でトンネルを張る。
 
 ```bash
-# nginx は 80 番（http://localhost）。これをトンネルする。
-ngrok http 80
+# nginx の公開ポートは 86（http://localhost:86）。これをトンネルする。
+ngrok http 86
 # 例: https://ab12cd34.ngrok-free.app が払い出される
 ```
 
@@ -129,7 +129,7 @@ docker compose -f infra/compose/docker-compose.yml --env-file project.env exec a
 
 ## 5. 管理画面で Zoom と連携
 
-1. 管理画面 `http://localhost/admin`（または APP_URL のトンネル）に**ログイン**。連携 API は **認証済みユーザーなら誰でも可**（各ユーザーが自分の Zoom を連携・取り込み。`chapter_admin` 限定ではない）。
+1. 管理画面 `http://localhost:86/admin`（または APP_URL のトンネル）に**ログイン**。連携 API は **認証済みユーザーなら誰でも可**（各ユーザーが自分の Zoom を連携・取り込み。`chapter_admin` 限定ではない）。
 2. 左メニュー **「🎥 Zoom 取り込み」**（`/zoom-import`）を開く。
 3. **「Zoom と連携」**をクリック → Zoom の認可画面 → 許可 → `/zoom-import?zoom_connected=1` に戻る。
 4. 「連携中: <自分の Zoom メール>」が表示されれば成功。
@@ -222,7 +222,7 @@ docker compose -f infra/compose/docker-compose.yml --env-file project.env exec a
 |------|------|-----------|----------------------------------------|
 | **本番** | `ssh tugilo.com` → `/var/www/laravel/religo_app` | `https://religo.tugilo.com` | `https://religo.tugilo.com/api/zoom/callback` |
 | **テスト** | 同サーバ（tugilo.com）→ `/var/www/laravel/religo_dev` | テスト用ドメイン（要確認） | `https://<test-domain>/api/zoom/callback` |
-| **ローカル** | この docker 環境 | `http://localhost`（OAuth は ngrok の HTTPS） | `https://<ngrok>/api/zoom/callback` |
+| **ローカル** | この docker 環境 | `http://localhost:86`（OAuth は ngrok の HTTPS） | `https://<ngrok>/api/zoom/callback` |
 
 **Zoom アプリ側の注意:**
 - OAuth Redirect URL は 1 つだが、**OAuth Allow Lists に各環境のコールバック URL を追加**できる（本番・テスト・ngrok を併記）。各環境の `.env` の `ZOOM_REDIRECT_URI` は **自分のドメインのもの**にする（送信する `redirect_uri` が Allow List に含まれれば可）。

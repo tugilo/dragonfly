@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>業種つながり検索</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #fff;
+      --ink: #1c1917;
+      --muted: #78716c;
+      --line: #e7e5e4;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #9a3412;
+      --pad: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #d8f3ef 0%, transparent 55%),
+        var(--bg);
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-text-size-adjust: 100%;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px var(--pad) calc(48px + env(safe-area-inset-bottom, 0px));
+      padding-left: max(var(--pad), env(safe-area-inset-left, 0px));
+      padding-right: max(var(--pad), env(safe-area-inset-right, 0px));
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 16px;
+      line-height: 1.55;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      transition: opacity 0.2s ease;
+    }
+    .panel.is-dimmed { opacity: 0.45; }
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+    input[type="text"],
+    input[type="search"] {
+      flex: 1 1 180px;
+      min-width: 0;
+      width: 100%;
+      padding: 14px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 16px; /* iOS ズーム防止 */
+      line-height: 1.3;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="text"]:disabled,
+    input[type="search"]:disabled {
+      background: #f5f5f4;
+      color: var(--muted);
+    }
+    button {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      min-width: 96px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:disabled {
+      opacity: 0.85;
+      cursor: wait;
+    }
+    button.btn-cancel {
+      background: #fff;
+      color: var(--warn);
+      border: 1.5px solid #fdba74;
+    }
+    button.btn-cancel:active { background: #ffedd5; }
+    .hint {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .hint-full { display: none; }
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .meta a { color: var(--accent); }
+    .error {
+      color: var(--warn);
+      background: #ffedd5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    h2 {
+      font-size: 1rem;
+      margin: 0 0 10px;
+      line-height: 1.35;
+    }
+    .count {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.88rem;
+    }
+    .empty {
+      color: var(--muted);
+      padding: 4px 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* 結果カード（スマホ優先） */
+    .cards {
+      display: grid;
+      gap: 10px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 12px 10px;
+      background: #fafaf9;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .card-sub a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.35;
+      margin: 0;
+    }
+    .card-title a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-title a:active { text-decoration: underline; }
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .card-rows {
+      display: grid;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 5.5em 1fr;
+      gap: 6px 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .kv dt {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding-top: 1px;
+    }
+    .kv dd {
+      margin: 0;
+      word-break: break-word;
+    }
+    .tag {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin: 0 4px 2px 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* デスクトップ用テーブル */
+    .table-wrap {
+      display: none;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 8px 6px;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 検索中 */
+    .loading-panel {
+      display: none;
+      background: linear-gradient(180deg, #ecfdf8 0%, #fff 70%);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+    }
+    .loading-panel.is-on { display: block; }
+    .loading-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid #99f6e4;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    .spinner-sm {
+      width: 14px;
+      height: 14px;
+      border-width: 2px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .loading-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0 0 2px;
+    }
+    .loading-msg {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      min-height: 1.3em;
+      line-height: 1.4;
+    }
+    .loading-timer {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      margin-top: 12px;
+      height: 6px;
+      background: #ccfbf1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 35%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #14b8a6, #0f766e, #14b8a6);
+      background-size: 200% 100%;
+      animation: slide 1.2s ease-in-out infinite, shimmer 1.6s linear infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(320%); }
+    }
+    @keyframes shimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+    .skeleton {
+      display: grid;
+      gap: 8px;
+      padding: 4px 0 2px;
+    }
+    .skeleton-line {
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #f5f5f4 25%, #e7e5e4 50%, #f5f5f4 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+    .skeleton-line.w60 { width: 60%; }
+    .skeleton-line.w80 { width: 80%; }
+    .skeleton-line.w40 { width: 40%; }
+
+    /* 声をかける */
+    .card-actions { margin-top: auto; padding-top: 10px; }
+    .btn-reach {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+    .btn-reach:active { background: var(--accent-soft); }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.45);
+      z-index: 50;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      overflow-y: auto;
+      border-radius: 16px 16px 0 0;
+      padding: 18px var(--pad) calc(18px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+    }
+    .modal h3 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.35; }
+    .modal .modal-lead { margin: 0 0 12px; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+    .field { margin-bottom: 12px; }
+    .field label, .field .label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input[type="text"], .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+    .field textarea { resize: vertical; }
+    #reachMessage { min-height: 220px; background: #fafaf9; }
+    .choices { display: flex; flex-wrap: wrap; gap: 6px; }
+    .choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      cursor: pointer;
+    }
+    .choices input { margin: 0; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-sub { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .copy-done { color: var(--accent); font-size: 0.85rem; font-weight: 700; min-height: 1.2em; margin: 6px 0 0; text-align: center; }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; }
+      .modal { border-radius: 16px; }
+      .modal-actions { flex-direction: row-reverse; }
+      .modal-actions button { flex: 1; }
+    }
+
+    /* 常にカード＋縦並び（GAS iframe / viewport 未効時でも縮みPCレイアウトにしない） */
+    button { width: 100%; }
+    .row input[type="search"] { flex: 0 0 auto; }
+    .hint-short { display: block; }
+    .hint-full { display: none; }
+    .cards { display: grid; }
+    .table-wrap { display: none; }
+
+    @media (min-width: 720px) {
+      .row { flex-direction: row; align-items: stretch; }
+      .row input[type="search"] { flex: 1 1 180px; }
+      button { width: auto; min-width: 120px; }
+      .btn-reach { width: 100%; min-width: 0; }
+      .hint-short { display: none; }
+      .hint-full { display: block; }
+      main { max-width: 1160px; padding: 28px 24px 64px; }
+      h1 { font-size: 1.45rem; }
+      .panel { padding: 16px 18px; margin-bottom: 18px; }
+      /* 結果はカードのまま、PC では複数列のグリッドにする */
+      .cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+      .kv { grid-template-columns: 5em 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">読取専用 · 本体シートへは書き込まない</div>
+    <h1>業種つながり検索</h1>
+    <p class="sub">
+      応援したい人リスト（各メンバーの40人・まとめの希望文言）から、業種キーワードで候補を出します。
+    </p>
+
+    <section class="panel" id="searchPanel">
+      <div class="row">
+        <input id="keyword" type="search" enterkeyhint="search" autocomplete="off"
+          placeholder="例: 造園 / 不動産 / 士業" maxlength="40" />
+        <button id="btn" type="button" onclick="onSearchButton()">
+          <span id="btnLabel">検索</span>
+        </button>
+      </div>
+      <div class="hint hint-short">カテゴリー・紹介して欲しい人・希望文言を部分一致。十数秒かかることがあります。打ち間違えたら「やめる」か、直して再検索できます。</div>
+      <div class="hint hint-full">個人シートのカテゴリー・紹介して欲しい人・目標と、まとめの RF 文言を部分一致で探します。55枚のシートを読むため、十数秒かかることがあります。打ち間違えたら「やめる」で打ち切るか、キーワードを直して Enter／検索でやり直してください。</div>
+    </section>
+
+    <div id="loadingPanel" class="loading-panel" aria-live="polite" aria-busy="false">
+      <div class="loading-head">
+        <div class="spinner" aria-hidden="true"></div>
+        <div style="flex:1;min-width:0">
+          <p class="loading-title">検索中です</p>
+          <p id="loadingMsg" class="loading-msg">準備しています…</p>
+          <div id="loadingTimer" class="loading-timer">経過 0秒</div>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+      <p class="hint" style="margin:10px 0 0">サーバー側の処理は止められませんが、「やめる」で待ちを打ち切れます。キーワードは今すぐ直せます。</p>
+    </div>
+
+    <div id="status" class="meta"></div>
+    <div id="error" class="error" style="display:none;"></div>
+
+    <section class="panel" id="listPanel">
+      <h2>40人リストの候補 <span id="listCount" class="count"></span></h2>
+      <div id="listResult" class="empty">キーワードを入れて検索してください。</div>
+    </section>
+
+    <section class="panel" id="wishPanel">
+      <h2>希望文言に出ているメンバー <span id="wishCount" class="count"></span></h2>
+      <div id="wishResult" class="empty">「造園と繋がりたい」など、まとめ側の記述です。</div>
+    </section>
+  </main>
+
+  <div id="reachBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reachTitle">
+    <div class="modal">
+      <h3 id="reachTitle">声をかける</h3>
+      <p id="reachLead" class="modal-lead"></p>
+
+      <div class="field">
+        <label for="reachMe">あなたの名前</label>
+        <input id="reachMe" type="text" autocomplete="name" placeholder="例: 次廣" />
+      </div>
+
+      <div class="field" id="reachPurposeField">
+        <span class="label">お願いしたいこと</span>
+        <div class="choices">
+          <label><input type="radio" name="reachPurpose" value="visitor" checked /> ビジターに誘ってほしい</label>
+          <label><input type="radio" name="reachPurpose" value="referral" /> 紹介してほしい</label>
+          <label><input type="radio" name="reachPurpose" value="talk" /> まず話を聞きたい</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reachReason">つながりたい理由（一言）</label>
+        <textarea id="reachReason" rows="2" placeholder="例: 新築のお客様に、外構の相談先をご案内できる方を探しています"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="reachMessage">送る文面（そのまま直せます）</label>
+        <textarea id="reachMessage" rows="10"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" onclick="copyReach()">コピーする</button>
+        <button type="button" class="btn-sub" onclick="closeReach()">閉じる</button>
+      </div>
+      <p id="copyDone" class="copy-done" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script>
+    var loadingTimerId = null;
+    var loadingMsgId = null;
+    var searchStartedAt = 0;
+    var LOADING_MSGS = [
+      'キーワードを整えています…',
+      'まとめの希望文言を確認しています…',
+      'メンバーの個人シートを順に読んでいます…',
+      'カテゴリー列を照合しています…',
+      '紹介して欲しい人の欄も見ています…',
+      'もう少しで結果をまとめます…'
+    ];
+
+    /** GAS iframe / スマホ幅でもカード優先。細ポインタかつ幅が広いときだけ表 */
+    function applyLayout() {
+      var w = Math.min(window.innerWidth || 0, document.documentElement.clientWidth || 0) || window.innerWidth;
+      var coarse = false;
+      var fineHover = false;
+      try {
+        coarse = window.matchMedia('(pointer: coarse)').matches ||
+          window.matchMedia('(hover: none)').matches;
+        fineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      } catch (e) {}
+      var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      var useDesktop = fineHover && !coarse && w >= 900 && !touch;
+      var root = document.documentElement;
+      root.classList.toggle('layout-desktop', useDesktop);
+      root.classList.toggle('layout-mobile', !useDesktop);
+    }
+    applyLayout();
+    window.addEventListener('resize', applyLayout);
+    window.addEventListener('orientationchange', applyLayout);
+
+    function $(id) { return document.getElementById(id); }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function tags(arr) {
+      if (!arr || !arr.length) return '';
+      return arr.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+    }
+
+    function skeletonHtml() {
+      return '<div class="skeleton" aria-hidden="true">' +
+        '<div class="skeleton-line"></div>' +
+        '<div class="skeleton-line w80"></div>' +
+        '<div class="skeleton-line w60"></div>' +
+        '<div class="skeleton-line w40"></div>' +
+        '</div>';
+    }
+
+    var searchGen = 0;
+    var searching = false;
+    var activeQuery = '';
+
+    function setBusy(busy, query) {
+      searching = !!busy;
+      // 打ち直しできるよう、キーワード欄はロックしない
+      $('keyword').disabled = false;
+      $('listPanel').classList.toggle('is-dimmed', busy);
+      $('wishPanel').classList.toggle('is-dimmed', busy);
+
+      var btn = $('btn');
+      var panel = $('loadingPanel');
+      if (busy) {
+        panel.classList.add('is-on');
+        panel.setAttribute('aria-busy', 'true');
+        btn.classList.add('btn-cancel');
+        btn.disabled = false;
+        $('btnLabel').textContent = 'やめる';
+        $('listCount').textContent = '';
+        $('wishCount').textContent = '';
+        $('listResult').className = '';
+        $('wishResult').className = '';
+        $('listResult').innerHTML = skeletonHtml();
+        $('wishResult').innerHTML = skeletonHtml();
+        activeQuery = query || '';
+        $('status').textContent = activeQuery
+          ? '「' + activeQuery + '」を検索中（個人シートを横断します）· やめる／直して再検索可'
+          : '検索中…';
+
+        searchStartedAt = Date.now();
+        var msgIdx = 0;
+        $('loadingMsg').textContent = LOADING_MSGS[0];
+        $('loadingTimer').textContent = '経過 0秒';
+
+        clearInterval(loadingTimerId);
+        clearInterval(loadingMsgId);
+        loadingTimerId = setInterval(function () {
+          var sec = Math.floor((Date.now() - searchStartedAt) / 1000);
+          $('loadingTimer').textContent = '経過 ' + sec + '秒';
+        }, 250);
+        loadingMsgId = setInterval(function () {
+          msgIdx = (msgIdx + 1) % LOADING_MSGS.length;
+          $('loadingMsg').textContent = LOADING_MSGS[msgIdx];
+        }, 2200);
+      } else {
+        panel.classList.remove('is-on');
+        panel.setAttribute('aria-busy', 'false');
+        btn.classList.remove('btn-cancel');
+        btn.disabled = false;
+        $('btnLabel').textContent = '検索';
+        activeQuery = '';
+        clearInterval(loadingTimerId);
+        clearInterval(loadingMsgId);
+        loadingTimerId = null;
+        loadingMsgId = null;
+      }
+    }
+
+    function cancelSearch(opts) {
+      opts = opts || {};
+      if (!searching) return;
+      searchGen += 1;
+      setBusy(false);
+      showError('');
+      if (opts.silent) return;
+      $('status').textContent = '検索をやめました。キーワードを直して、もう一度検索できます。';
+      $('listResult').className = 'empty';
+      $('wishResult').className = 'empty';
+      $('listCount').textContent = '';
+      $('wishCount').textContent = '';
+      $('listResult').textContent = 'キーワードを入れて検索してください。';
+      $('wishResult').textContent = '「造園と繋がりたい」など、まとめ側の記述です。';
+      try { $('keyword').focus(); $('keyword').select(); } catch (e) {}
+    }
+
+    function onSearchButton() {
+      if (searching) {
+        cancelSearch();
+        return;
+      }
+      runSearch();
+    }
+
+    function showError(msg) {
+      var el = $('error');
+      if (!msg) {
+        el.style.display = 'none';
+        el.textContent = '';
+        return;
+      }
+      el.style.display = 'block';
+      el.textContent = msg;
+    }
+
+    function renderList(hits) {
+      var box = $('listResult');
+      $('listCount').textContent = hits && hits.length ? '（' + hits.length + '件）' : '';
+      if (!hits || !hits.length) {
+        box.className = 'empty';
+        box.textContent = '該当なし';
+        return;
+      }
+
+      lastListHits = hits;
+      var cards = '<div class="cards">';
+      hits.forEach(function (h, i) {
+        var status = h.status || h.priority || '';
+        cards += '<article class="card">' +
+          '<div class="card-top">' +
+            '<p class="card-title">' + esc(h.personName || '（無名）') + '</p>' +
+            (status ? '<span class="status-pill">' + esc(status) + '</span>' : '') +
+          '</div>' +
+          '<div class="card-sub">登録: <a href="' + esc(h.ownerSheetUrl) + '" target="_blank" rel="noopener">' + esc(h.owner) + '</a></div>' +
+          '<dl class="card-rows kv">' +
+            '<dt>カテゴリー</dt><dd>' + esc(h.category || '—') + '</dd>' +
+            '<dt>紹介希望</dt><dd>' + esc(h.wantIntro || '—') + '</dd>' +
+            '<dt>一致</dt><dd>' + (tags(h.matchedIn) || '—') + '</dd>' +
+          '</dl>' +
+          '<div class="card-actions"><button type="button" class="btn-reach" onclick="openReach(\'list\',' + i + ')">' +
+            esc(honorific(h.owner)) + 'に声をかける</button></div>' +
+        '</article>';
+      });
+      cards += '</div>';
+
+      var table = '<div class="table-wrap"><table><thead><tr>' +
+        '<th>登録者</th><th>候補者</th><th>カテゴリー</th>' +
+        '<th>紹介して欲しい人</th><th>状態</th><th>一致</th>' +
+        '</tr></thead><tbody>';
+      hits.forEach(function (h) {
+        table += '<tr>' +
+          '<td><a href="' + esc(h.ownerSheetUrl) + '" target="_blank" rel="noopener">' + esc(h.owner) + '</a></td>' +
+          '<td>' + esc(h.personName) + '</td>' +
+          '<td>' + esc(h.category) + '</td>' +
+          '<td>' + esc(h.wantIntro) + '</td>' +
+          '<td>' + esc(h.status || h.priority || '') + '</td>' +
+          '<td>' + tags(h.matchedIn) + '</td>' +
+          '</tr>';
+      });
+      table += '</tbody></table></div>';
+
+      box.className = '';
+      box.innerHTML = cards + table;
+    }
+
+    function renderWish(hits) {
+      var box = $('wishResult');
+      $('wishCount').textContent = hits && hits.length ? '（' + hits.length + '件）' : '';
+      if (!hits || !hits.length) {
+        box.className = 'empty';
+        box.textContent = '該当なし';
+        return;
+      }
+
+      lastWishHits = hits;
+      var cards = '<div class="cards">';
+      hits.forEach(function (h, i) {
+        cards += '<article class="card">' +
+          '<div class="card-top">' +
+            '<p class="card-title">' + esc(h.member) + '</p>' +
+            (h.memberCategory ? '<span class="card-sub">' + esc(h.memberCategory) + '</span>' : '') +
+          '</div>' +
+          '<dl class="card-rows kv">' +
+            '<dt>抜粋</dt><dd>' + esc(h.snippet || '—') + '</dd>' +
+            '<dt>一致</dt><dd>' + (tags(h.matchedIn) || '—') + '</dd>' +
+          '</dl>' +
+          '<div class="card-actions"><button type="button" class="btn-reach" onclick="openReach(\'wish\',' + i + ')">' +
+            esc(honorific(h.member)) + 'に声をかける</button></div>' +
+        '</article>';
+      });
+      cards += '</div>';
+
+      var table = '<div class="table-wrap"><table><thead><tr>' +
+        '<th>メンバー</th><th>カテゴリ</th><th>抜粋</th><th>一致</th>' +
+        '</tr></thead><tbody>';
+      hits.forEach(function (h) {
+        table += '<tr>' +
+          '<td>' + esc(h.member) + '</td>' +
+          '<td>' + esc(h.memberCategory) + '</td>' +
+          '<td>' + esc(h.snippet) + '</td>' +
+          '<td>' + tags(h.matchedIn) + '</td>' +
+          '</tr>';
+      });
+      table += '</tbody></table></div>';
+
+      box.className = '';
+      box.innerHTML = cards + table;
+    }
+
+    function runSearch() {
+      var q = $('keyword').value.trim();
+      if (!q) {
+        showError('キーワードを入力してください（例: 造園）');
+        return;
+      }
+      // 進行中の検索があれば捨てて、新しい語でやり直す
+      if (searching) cancelSearch({ silent: true });
+      showError('');
+      var myGen = ++searchGen;
+      setBusy(true, q);
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (myGen !== searchGen) return; // やめた／再検索した分は無視
+          var elapsed = Math.max(1, Math.round((Date.now() - searchStartedAt) / 1000));
+          setBusy(false);
+          if (!res || !res.ok) {
+            showError((res && res.error) || '検索に失敗しました');
+            return;
+          }
+          $('status').textContent =
+            '「' + res.query + '」 · ' + res.searchedAt + ' · 所要約' + elapsed + '秒';
+          renderList(res.listHits || []);
+          renderWish(res.wishHits || []);
+        })
+        .withFailureHandler(function (err) {
+          if (myGen !== searchGen) return;
+          setBusy(false);
+          showError(err && err.message ? err.message : String(err));
+        })
+        .searchByIndustry(q);
+    }
+
+    $('keyword').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runSearch();
+      }
+      if (e.key === 'Escape' && searching) {
+        e.preventDefault();
+        cancelSearch();
+      }
+    });
+
+    /* ===== 声をかける（文面はこの画面の中だけで作り、送信・保存はしない） ===== */
+    var lastListHits = [];
+    var lastWishHits = [];
+    var reachCtx = null;
+    var reachEdited = false;
+    var ME_KEY = 'ouenlist_reach_me';
+
+    /** 「姓 名」→「姓さん」。会社名などはそのまま「〜さん」 */
+    function honorific(name) {
+      var s = String(name || '').trim().replace(/(さん|様|さま)$/, '');
+      if (!s) return 'メンバーさん';
+      var sei = s.split(/[\s\u3000]+/)[0];
+      return sei + 'さん';
+    }
+
+    function personLabel(name) {
+      var s = String(name || '').trim().replace(/(さん|様|さま)$/, '');
+      return s ? s + 'さん' : 'その方';
+    }
+
+    function loadMe() {
+      try { return localStorage.getItem(ME_KEY) || ''; } catch (e) { return ''; }
+    }
+    function saveMe(v) {
+      try { localStorage.setItem(ME_KEY, v); } catch (e) {}
+    }
+
+    function purposeValue() {
+      var r = document.querySelector('input[name="reachPurpose"]:checked');
+      return r ? r.value : 'visitor';
+    }
+
+    function buildReachMessage() {
+      if (!reachCtx) return '';
+      var me = $('reachMe').value.trim() || '（あなたの名前）';
+      var reason = $('reachReason').value.trim() || '（ここにつながりたい理由を一言）';
+      var to = reachCtx.to;
+      var lines = [];
+
+      if (reachCtx.kind === 'list') {
+        var who = reachCtx.person;
+        var cat = reachCtx.category ? '（' + reachCtx.category + '）' : '';
+        var ask = {
+          visitor: who + 'に、DragonFly のビジター参加をお声がけいただけないでしょうか。当日は私からもご案内します。',
+          referral: who + 'を、私にご紹介いただけないでしょうか。',
+          talk: who + 'がどんな方か、一度お話を聞かせていただけませんか。'
+        }[purposeValue()];
+        lines = [
+          to,
+          '',
+          'お疲れさまです。' + me + 'です。',
+          '応援したい人リストで、' + to + 'のリストに' + who + cat + 'がいらっしゃるのを見ました。',
+          '',
+          reason,
+          '',
+          'もしよろしければ、' + ask,
+          to + 'のご負担にならない範囲で大丈夫です。どうぞよろしくお願いします。'
+        ];
+      } else {
+        lines = [
+          to,
+          '',
+          'お疲れさまです。' + me + 'です。',
+          '応援したい人リストのまとめで、' + to + 'の「' + reachCtx.snippet + '」という記述を見ました。',
+          '',
+          reason,
+          '',
+          '私のつながりでお役に立てるかもしれないので、一度お話しさせていただけませんか。',
+          'どうぞよろしくお願いします。'
+        ];
+      }
+      return lines.join('\n');
+    }
+
+    function refreshReach() {
+      if (reachEdited) return;
+      $('reachMessage').value = buildReachMessage();
+    }
+
+    function openReach(kind, idx) {
+      var h = kind === 'list' ? lastListHits[idx] : lastWishHits[idx];
+      if (!h) return;
+      if (kind === 'list') {
+        reachCtx = {
+          kind: 'list',
+          to: honorific(h.owner),
+          person: personLabel(h.personName),
+          category: h.category || ''
+        };
+        $('reachTitle').textContent = reachCtx.to + 'に声をかける';
+        $('reachLead').textContent = reachCtx.to + 'のリストにいる' + reachCtx.person +
+          'とつながりたいことを伝える文面です。コピーして、メッセンジャーなどに貼り付けてください。';
+        $('reachPurposeField').style.display = '';
+        $('reachReason').placeholder = '例: 新築のお客様に、外構の相談先をご案内できる方を探しています';
+      } else {
+        reachCtx = {
+          kind: 'wish',
+          to: honorific(h.member),
+          snippet: String(h.snippet || '').replace(/^…|…$/g, '')
+        };
+        $('reachTitle').textContent = reachCtx.to + 'に声をかける';
+        $('reachLead').textContent = reachCtx.to + 'の希望に、あなたのつながりで応えられそうなことを伝える文面です。コピーして、メッセンジャーなどに貼り付けてください。';
+        $('reachPurposeField').style.display = 'none';
+        $('reachReason').placeholder = '例: 知り合いに造園会社の社長がいて、ご紹介できるかもしれません';
+      }
+      reachEdited = false;
+      $('reachMe').value = loadMe();
+      $('reachReason').value = '';
+      $('copyDone').textContent = '';
+      refreshReach();
+      $('reachBackdrop').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReach() {
+      $('reachBackdrop').classList.remove('is-open');
+      document.body.style.overflow = '';
+      reachCtx = null;
+    }
+
+    function copyReach() {
+      var ta = $('reachMessage');
+      var text = ta.value;
+      var done = function () { $('copyDone').textContent = 'コピーしました。メッセンジャーに貼り付けてください。'; };
+      var fallback = function () {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        $('copyDone').textContent = ok
+          ? 'コピーしました。メッセンジャーに貼り付けてください。'
+          : '自動コピーできませんでした。文面を長押し（または選択）してコピーしてください。';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    $('reachMe').addEventListener('input', function () {
+      saveMe($('reachMe').value.trim());
+      refreshReach();
+    });
+    $('reachReason').addEventListener('input', refreshReach);
+    document.querySelectorAll('input[name="reachPurpose"]').forEach(function (r) {
+      r.addEventListener('change', refreshReach);
+    });
+    $('reachMessage').addEventListener('input', function () { reachEdited = true; });
+    $('reachBackdrop').addEventListener('click', function (e) {
+      if (e.target === $('reachBackdrop')) closeReach();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && $('reachBackdrop').classList.contains('is-open')) closeReach();
+    });
+
+    google.script.run
+      .withSuccessHandler(function (meta) {
+        if (!meta) return;
+        $('status').innerHTML =
+          esc(meta.spreadsheetName) +
+          ' を参照中 · <a href="' + esc(meta.spreadsheetUrl) + '" target="_blank" rel="noopener">本体を開く</a>';
+      })
+      .getAppMeta();
+  </script>
+</body>
+</html>

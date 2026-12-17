@@ -34,8 +34,8 @@ counterparty_email: "shibata.atsushi@untrois.co.jp"
 counterparty_phone_ncas: "09086611718"
 counterparty_website: "https://untrois.co.jp"
 counterparty_website_verified: "2026-11-06 10:56 JST（トップ・/about。チップサービスの記載は無し）"
-religo_member_id: null
-religo_one_to_one_id: null
+religo_member_id: 416
+religo_one_to_one_id: 175
 session1_status: completed
 thank_you_status: draft_unsent
 counterparty_service_name_ja: "スタッフィー（要約の表記。正式表記は未確認）"
@@ -48,7 +48,7 @@ source_zoom_summary: "ユーザー提供の Zoom 文字起こし要約（2026-11
 **第1回:** **2026-11-06（金）JST 11:00–12:00 実施済み**（予定枠。要約に実終了時刻は無い）。Zoom（次廣主催・TimeRex）。  
 **本日の着地:** ほぼ同業と分かり、次廣が受けきれない案件を柴田さんへ紹介する方向で合意。スタッフィー（投げ銭）は利用料 30%・初期 0円で、次廣が紹介先にアンテナを張る。入会は検討ベース。次回は未定。  
 **Zoom:** https://us06web.zoom.us/j/89472820021?pwd=EwsZHVFZcnWDHbi8GVRMPaSsMmpH1A.1 ／ ミーティングID `894 7282 0021`／パスコード `541942`。  
-**Religo:** 相手 `members.id`・`one_to_ones.id` は未確認（TODO）。次廣主催の Zoom なので、実施後は **Zoom 取込**で行を作る（手動で作らない）。  
+**Religo:** 相手 `members.id=416`（visitor）。第1回は Zoom 取込でできた `one_to_ones.id=175` を使う（2026-11-10 に completed へ更新）。  
 **ソース:** ビジター票・アンケート・対応履歴（ユーザー提供）。[第227回](../chapter/chapter_weekly_20261027.md)／[チームGIVAN 第3回](../team/team_givan_20261027.md)。ホームページ https://untrois.co.jp と /about は 2026-11-06 10:56 JST に確認（§事業理解）。  
 **表記:** **次廣 淳**。**DragonFly**／**tugilo**／**1to1**。山本 **洸太**さん（WEB制作）と山本 **葉子**さん（アテンド・メモ担当）は別人。
 
@@ -403,7 +403,8 @@ source_zoom_summary: "ユーザー提供の Zoom 文字起こし要約（2026-11
 - **日時:** **2026-11-06（金）JST 11:00–12:00**（カレンダーの予定枠。要約に実終了時刻は無い。要約の受領は 11:48 JST）
 - **実施方法:** Zoom（ID `89472820021`・次廣主催）
 - **参加者:** 次廣 淳、柴田 篤志さん
-- **Religo 1to1 レコード:** TODO。次廣主催の Zoom なので、Zoom 取込で行を作り、`one_to_ones.id` をここに書く（手動で作らない）
+- **Religo 1to1 レコード:** `one_to_ones.id` = **175**（zoom・Zoom `89472820021` の取込でできた行。2026-11-10 に planned から completed へ更新）
+- **重複の統合（2026-11-13 16:58 JST）:** 本番の Zoom 取込（past）で、空白なしの「柴田篤志」がメンバー `#416` と一致せず、ゲスト `#453` と 1to1 `#212` が作られた。Zoom の UUID を `#175` へ移し、取込候補 `#268` を `#175`・`#416` に付け替えて、`#212` と `#453` を削除した。
 - **材料:** Zoom 文字起こし要約（2026-11-06 11:48 JST 受領）
 
 #### 校正
@@ -500,7 +501,7 @@ BNI ですぐ広がりそうなサービスで、キャッチーな入口とし�
 | 柴田さん | 次廣からの案件相談を受ける準備をする | 柴田さん側 |
 | 双方 | 個別に連絡を続け、具体的な案件が出たら詳細を詰める | 継続 |
 | 次廣 | 今西さんへ実施報告（チームGIVANの宿題の答えも） | 未送信 |
-| 次廣 | Zoom 取込で `one_to_ones` を作り、この回に id を書く | TODO |
+| 次廣 | Zoom 取込で `one_to_ones` を作り、この回に id を書く | 済（#175・2026-11-10） |
 
 #### 次回
 

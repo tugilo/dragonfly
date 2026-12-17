@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>トレーニング受講状況の見える化（試作シートの説明）— DragonFly</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm 10mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; color: #1f2933; font-size: 9.6pt; line-height: 1.55; background: #fff; }
+  .page { max-width: 182mm; margin: 0 auto; }
+  @media screen { body { background: #e9edf1; } .page { background: #fff; padding: 14mm; margin: 10mm auto; box-shadow: 0 2px 10px rgba(0,0,0,.12); } }
+  .break { page-break-before: always; }
+
+  header { border-bottom: 3px solid #0f4c81; padding-bottom: 6pt; margin-bottom: 10pt; }
+  header .kicker { font-size: 9pt; color: #52606d; letter-spacing: .05em; }
+  header h1 { font-size: 19pt; margin: 2pt 0 2pt; color: #0f4c81; line-height: 1.3; }
+  header .sub { font-size: 10.5pt; color: #3e4c59; }
+
+  .hero { background: #eef4fa; border-radius: 8pt; padding: 8pt 12pt; margin: 0 0 8pt; }
+  .hero .label { font-size: 9pt; font-weight: 700; color: #0f4c81; }
+  .hero p { margin: 2pt 0 0; font-size: 12pt; font-weight: 600; line-height: 1.55; }
+
+  h2 { font-size: 12.5pt; color: #0f4c81; margin: 11pt 0 5pt; padding-left: 7pt; border-left: 5px solid #e0a13b; page-break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin: 0 0 3pt; }
+
+  .colors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6pt; margin: 4pt 0 6pt; }
+  .chip { border-radius: 8pt; padding: 7pt 7pt 6pt; color: #fff; page-break-inside: avoid; }
+  .chip .name { font-size: 11.5pt; font-weight: 700; }
+  .chip .when { font-size: 8.9pt; font-weight: 600; margin-top: 2pt; }
+  .chip .mean { font-size: 8.5pt; margin-top: 4pt; opacity: .95; line-height: 1.45; }
+  .g { background: #2f855a; } .y { background: #d69e2e; color: #1f2933; } .r { background: #c53030; } .n { background: #8a94a0; } .b { background: #3a6fc4; }
+
+  .timeline { margin: 6pt 0 4pt; }
+  .bar { display: flex; height: 16pt; border-radius: 4pt; overflow: hidden; font-size: 8.3pt; font-weight: 700; }
+  .bar div { display: flex; align-items: center; justify-content: center; color: #fff; }
+  .bar .g { flex: 10; } .bar .y { flex: 2; } .bar .r { flex: 3; }
+  .ticks { position: relative; height: 22pt; font-size: 8.2pt; color: #52606d; margin-top: 1pt; }
+  .ticks span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; line-height: 1.3; }
+  .ticks span::before { content: ""; display: block; width: 1px; height: 4pt; background: #52606d; margin: 0 auto 1pt; }
+  .ticks span.start { transform: none; text-align: left; }
+  .ticks span.start::before { margin: 0 0 1pt; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; }
+  .card { border: 1px solid #cbd2d9; border-radius: 8pt; padding: 8pt 10pt; page-break-inside: avoid; }
+  .card h3 { margin: 0 0 4pt; font-size: 10.5pt; color: #0f4c81; }
+  .card ul { margin: 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4pt 0 6pt; }
+  th, td { border: 1px solid #cbd2d9; padding: 4pt 6pt; text-align: center; }
+  th { background: #f2f5f8; font-weight: 600; }
+  td.left, th.left { text-align: left; }
+  .caption { font-size: 8.5pt; color: #52606d; margin-top: -2pt; }
+
+  .mock { font-size: 8.2pt; }
+  .mock th { font-size: 7.8pt; line-height: 1.3; padding: 3pt 3pt; white-space: nowrap; }
+  .mock td { padding: 3pt 3pt; white-space: nowrap; }
+  .mock .next td { background: #e3f0fb; color: #0f4c81; font-weight: 700; font-size: 7.6pt; }
+  .mock .next td.link { text-decoration: underline; }
+  .c-g { background: #c6e8cf; } .c-y { background: #fbe7a1; } .c-r { background: #f6b8b8; } .c-n { background: #e4e7eb; } .c-b { background: #d4e3ff; color: #1d4f9c; font-style: italic; }
+  .nm-w { background: #ffd633; color: #8b1a1a; font-weight: 700; }
+  .nm-g { background: #c6e8cf; color: #1e6b3a; font-weight: 700; }
+  .ok { background: #c6e8cf; font-weight: 700; color: #1e6b3a; }
+
+  .spec { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+  .spec th { background: #0f4c81; color: #fff; text-align: left; }
+  .spec td { text-align: left; vertical-align: top; }
+  .spec td:first-child { font-weight: 700; color: #0f4c81; white-space: nowrap; width: 24%; }
+
+  .effect { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .effect th { background: #0f4c81; color: #fff; text-align: left; }
+  .effect td { text-align: left; vertical-align: top; }
+  .effect td:first-child { font-weight: 700; color: #0f4c81; white-space: nowrap; width: 22%; }
+
+  .note { background: #fff8ea; border: 1px solid #f0d9a8; border-radius: 8pt; padding: 7pt 10pt; font-size: 9.2pt; page-break-inside: avoid; }
+  .note b { color: #8a5a00; }
+
+  footer { margin-top: 6pt; font-size: 8.3pt; color: #7b8794; border-top: 1px solid #cbd2d9; padding-top: 4pt; display: flex; justify-content: space-between; }
+  .toolbar { position: fixed; right: 12px; top: 12px; }
+  .toolbar button { font: inherit; font-size: 12px; padding: 6px 12px; border-radius: 6px; border: 1px solid #0f4c81; background: #0f4c81; color: #fff; cursor: pointer; }
+  @media print { .toolbar { display: none; } .page { padding: 0; margin: 0; box-shadow: none; max-width: none; } }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">PDF に保存 / 印刷</button></div>
+<div class="page">
+
+<header>
+  <div class="kicker">BNI DragonFly ／ ご相談用（2026年11月27日 作成・同日 試作シートに合わせて更新）</div>
+  <h1>トレーニング受講状況の見える化</h1>
+  <div class="sub">トレーニングという「メンバーの権利」を、全員が使い続けられるようにするしくみ（試作シートの説明）</div>
+</header>
+
+<div class="hero">
+  <div class="label">ひとことで言うと</div>
+  <p>トレーニングを受けた日を入れておくと、「最近受けた」「そろそろ受けどき」「しばらく受けていない」が色で分かります。次の開催日と申込ページもシートから開けます。自分の分も、チャプター全体も、ひと目で確認できます。</p>
+</div>
+
+<div class="note" style="margin-bottom:10pt">
+  <p style="margin:0"><b>トレーニングは義務ではなく、権利です。</b> BNI のメンバーだからこそ受けられる学びと、他のチャプターの人と出会える機会です。このしくみは受講を強制したり、受けていない人を責めたりするためのものではありません。せっかくの権利を使い忘れないように、「そろそろ受けどき」に気づけるようにするためのものです。</p>
+</div>
+
+<h2>1. なぜ必要なのか（いまの困りごと）</h2>
+<ul>
+  <li><b>2年目以降は、受けるきっかけがなくなりがちです。</b> 入会1年目はグラデュエートプログラムという目標があります。2年目からは目標も案内もなく、受講が自然に途切れていきます。</li>
+  <li><b>BNI は、各トレーニングを1年に1度受けることをすすめています。</b> でも「最後にいつ受けたか」を覚えている人はほとんどいません。</li>
+  <li><b>全体の状況が見えにくいです。</b> BNI Connect のトレーニングシートは一人ずつ開かないと分からないため、担当の方がチャプター全体の状況をつかむのに手間がかかります。</li>
+</ul>
+<p>トレーニングは、他のチャプターのメンバーと出会える場でもあります。ブレイクアウトルームで出会った人との 1to1 から、仕事につながった例もあります。</p>
+
+<h2>2. 色のルール</h2>
+<p>トレーニングごとに、<b>最後に受けた日から1年</b>を「次に受ける目安の日」とします。受講日のセルの色は自動で変わります。</p>
+
+<div class="colors">
+  <div class="chip g"><div class="name">グリーン</div><div class="when">受講から10か月未満</div><div class="mean">最近受けています。</div></div>
+  <div class="chip y"><div class="name">イエロー</div><div class="when">受講から10か月〜1年</div><div class="mean">そろそろ受けどき（目安の日まで2か月以内）。</div></div>
+  <div class="chip r"><div class="name">レッド</div><div class="when">受講から1年を過ぎた</div><div class="mean">しばらく受けていません。新しい出会いのチャンスです。</div></div>
+  <div class="chip n"><div class="name">グレー</div><div class="when">まだ受けていない</div><div class="mean">（または、まだ入力していない）</div></div>
+  <div class="chip b"><div class="name">ブルー</div><div class="when">今日より先の日付</div><div class="mean">受講予定。受講数や達成条件には数えません。</div></div>
+</div>
+
+<div class="timeline">
+  <div class="bar"><div class="g">グリーン</div><div class="y">イエロー</div><div class="r">レッド →</div></div>
+  <div class="ticks"><span class="start" style="left:0">受講した日</span><span style="left:66.67%">10か月後</span><span style="left:80%">1年後</span></div>
+</div>
+<p>申し込んだ日程を先に入れておくと「予定」（ブルー）になり、その日が来ると自動で実績として数えられます。名前の欄も色が変わり、<b>グラデュエートとファシリテーターの両方を満たした人は金色</b>、<b>グラデュエートを満たした人は緑</b>で目立つようにしています。</p>
+
+<div class="break"></div>
+
+<h2>3. シートのイメージ（試作版）</h2>
+<p><b>チャプター全員が見られる共有スプレッドシート</b>で運用します。1行目の研修名をタップすると、その研修の内容と申込方法のメモが出ます。</p>
+<table class="mock">
+  <thead>
+    <tr><th class="left">氏名</th><th>有効<br>受講数</th><th>1 MSP</th><th>4 メンバー<br>アクセラレーター</th><th>10 KS<br>メインプレゼン</th><th>…</th><th>グラデュエート<br>条件</th><th>14 パワー<br>チーム</th><th>フォーラム<br>回数</th><th>ファシリテーター<br>条件</th></tr>
+  </thead>
+  <tbody>
+    <tr class="next"><td class="left">次回開催 →</td><td></td><td class="link">オンデマンド</td><td class="link">12/10(木) 15:00</td><td class="link">12/2(水) 16:30</td><td></td><td></td><td class="link">11/30(月) 14:00</td><td></td><td></td></tr>
+    <tr><td class="left nm-w">メンバー1</td><td class="ok">13</td><td class="c-g">26/03/22</td><td class="c-g">26/04/16</td><td class="c-y">26/01/15</td><td>…</td><td class="ok">達成</td><td class="c-g">26/06/10</td><td>5</td><td class="ok">達成</td></tr>
+    <tr><td class="left nm-g">メンバー2</td><td class="ok">13</td><td class="c-g">26/05/01</td><td class="c-g">26/06/20</td><td class="c-g">26/07/08</td><td>…</td><td class="ok">達成</td><td class="c-n"></td><td>1</td><td>研修あと2<br>フォーラムあと4</td></tr>
+    <tr><td class="left">メンバー3</td><td>7</td><td class="c-g">26/10/01</td><td class="c-b">26/12/10</td><td class="c-b">26/12/04</td><td>…</td><td>あと6・残り26日</td><td class="c-n"></td><td></td><td>研修あと8<br>フォーラムあと5</td></tr>
+    <tr><td class="left">メンバー4</td><td>0</td><td class="c-r">24/09/12</td><td class="c-n"></td><td class="c-n"></td><td>…</td><td>期限切れ</td><td class="c-n"></td><td></td><td>研修あと15<br>フォーラムあと5</td></tr>
+  </tbody>
+</table>
+<p class="caption">一部の列だけを抜き出した例です。日付・人物は架空です。実際のシートには 1〜15 の研修がすべて並びます。</p>
+
+<table class="spec">
+  <thead><tr><th>項目</th><th>試作シートでの扱い</th></tr></thead>
+  <tbody>
+    <tr><td>対象のトレーニング</td><td>1 MSP、2 TLT、3 MSアドオン、4 メンバーアクセラレーター、5〜7 キースキルズ（ウィークリープレゼン・1to1・リファーラル）、8 ビジター招待、9 ビジターホスト、10 キースキルズ メインプレゼン、11 ネットワーキングスキル（NST）、12 チャプターディベロップメント（CDT）、13 ベーシック、14 パワーチーム、15 パスポートプログラム。ほかにリージョンフォーラムの参加回数。</td></tr>
+    <tr><td>次回開催（2行目）</td><td>毎朝5時に BNI Japan 公式カレンダー（東京N.E.）から自動で更新します。日付をタップすると詳細・申込ページが開き、メモに「その次」の日程も出ます。1〜3 は BNIアカデミー（オンデマンド）案内ページ（https://bni.jp/ja/academy）へのリンクです。8・9 は NCAS の予定から手で入れています。</td></tr>
+    <tr><td>名前・入会日</td><td>チャプターの名簿から10分ごとに自動で取り込みます。退会した人の行は別のシートに移し、再入会したら戻します。入力済みの受講日は名前と一緒に動きます。</td></tr>
+    <tr><td>有効な受講数</td><td>1〜13 のうち、受講から1年以内（グリーン・イエロー）のものの数。予定（ブルー）は数えません。</td></tr>
+    <tr><td>グラデュエート条件</td><td>入会日から1年以内に 1〜13 を受講したら「達成」。入会日以降・今日までの受講日だけを数えます。未達なら「あと○・残り○日」、期限を過ぎたら「期限切れ」。</td></tr>
+    <tr><td>ファシリテーター条件</td><td>1〜15 がすべて受講から1年以内、かつリージョンフォーラム5回以上で「達成」。足りない数を「研修あと○ フォーラムあと○」と表示します。</td></tr>
+  </tbody>
+</table>
+
+<h2>4. 使い方</h2>
+<div class="cols">
+  <div class="card">
+    <h3>メンバー（全員）</h3>
+    <ul>
+      <li>トレーニングを受けたら、<b>自分の行に受けた日を入れるだけ</b>（1分）。パソコンではセルをダブルクリックするとカレンダーが出ます。</li>
+      <li><b>スマホでは、シートの「📱 スマホ入力はこちら」から入力します。</b> 名前を選ぶと自分の研修が色付きで並び、日付はカレンダーから選べます。</li>
+      <li>イエローになったら、2行目の次回開催をタップして、都合に合う日程に申し込む。申し込んだ日を入れておくと「予定」になります。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>トレーニング担当</h3>
+    <ul>
+      <li>同じシートで、チャプター全員の状況を<b>ひと目で</b>見る。</li>
+      <li>イエローの人に、2行目の次回開催の日程とリンクを添えて案内する。</li>
+      <li>グラデュエートやファシリテーター条件を満たした人（名前が金色・緑）を、定例会で賞賛する。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="break"></div>
+
+<h2>5. 何が変わるのか（効果）</h2>
+<table class="effect">
+  <thead><tr><th>だれにとって</th><th>変わること</th></tr></thead>
+  <tbody>
+    <tr><td>メンバー</td><td>「次に何を受ければいいか」と「次はいつあるか」が同じ画面で分かり、そのまま申込ページを開けます。2年目、3年目になっても、トレーニングでの新しい出会いが続きます。</td></tr>
+    <tr><td>トレーニング担当</td><td>BNI Connect のシートを一人ずつ開いて確認しなくても、案内したい相手がすぐ分かります。開催日も自動で更新されるので調べ直す必要がありません。案内が「全員に一斉に」から「イエローの人に個別に」に変わり、少ない手間で届きます。</td></tr>
+    <tr><td>チャプター</td><td>受講が途切れにくくなり、メンバーのトラフィックライトのグリーン（トレーニング受講も評価に含まれます）を保ちやすくなります。グラデュエート・ファシリテーターの達成も自動で分かり、賞賛につなげられます。</td></tr>
+    <tr><td>来期（12期）以降</td><td>誰でも扱えるスプレッドシートで、名前の取り込みと開催日の更新は自動です。担当が替わってもシートを渡すだけで引き継げ、記憶や頑張りに頼らず案内が続きます。</td></tr>
+  </tbody>
+</table>
+
+<h2>6. やめられること・減らせること</h2>
+<ul>
+  <li>担当の方が、BNI Connect のシートを一人ずつ開いて確認する作業</li>
+  <li>トレーニングの開催日を調べて、そのつど伝える作業</li>
+  <li>全員に同じ告知を何度も送ること（イエローの人への案内に絞れる）</li>
+  <li>グラデュエートの進み具合を一人ずつ数える作業</li>
+  <li>メンバーが「前にいつ受けたっけ」と記録を探す手間</li>
+</ul>
+
+<h2>7. 気をつけること</h2>
+<div class="note">
+  <p><b>正式な記録は BNI Connect です。</b> このしくみは「受けどき」に気づくためのもので、グラデュエートの返金やトラフィックライトの判定は、これまでどおり BNI Connect の記録で行います。シートの「達成」は目安です。</p>
+  <p><b>入力はメンバー本人が、自分の行だけに行います。</b> シートもスマホ入力画面も、しくみ上は他の人の行も書き換えられるので、運用のルールとして守ってもらいます。入れ忘れるとグレーやレッドのまま残ります。「グレー＝受けていない、または入力していない」と割り切ります。</p>
+  <p><b>次回開催は、BNI Japan 公式カレンダーに載っているものだけです。</b> ビジター招待・ビジターホストは NCAS から手で入れるため、更新が遅れることがあります。</p>
+  <p style="margin:0"><b>色は評価ではありません。</b> 全員が見られるのは、お互いの受講を励まし合うためです。レッドやグレーの人を名指ししたり、受講を求めたりはしません。受けるかどうか、いつ受けるかは本人が決めます。</p>
+</div>
+
+<h2>8. これから相談して決めたいこと</h2>
+<ul>
+  <li><b>対象にするトレーニング:</b> 試作では 1〜15 とリージョンフォーラムを並べています。毎年の受講をおすすめするものに絞るか（MSP のように入会時に1回だけのものは色の対象から外すなど）。</li>
+  <li><b>入会したばかりのメンバーの扱い:</b> 推奨の受講時期（例: ベーシックは入会6か月以内）より前のものは、グレーではなく「まだ時期ではない」と分けて見せるか。</li>
+  <li><b>既存の「トレーニング管理シート」との関係:</b> NCAS のチャプター情報にあるシートと役割が重ならないよう、どちらに寄せるかを決める。</li>
+  <li><b>始め方と持ち主:</b> いまは試作として個人のアカウントで動かしています。数名で試してから全員へ広げ、シートと自動更新のしくみは個人でなくチャプターのアカウントに移す。</li>
+  <li><b>公開の範囲:</b> シートとスマホ入力画面を、だれが見られ、だれが入力できるようにするか。</li>
+</ul>
+
+<footer>
+  <span>BNI DragonFly ／ 誰でも管理できる共有スプレッドシートで運用（試作版）</span>
+  <span>作成: 次廣 淳</span>
+</footer>
+
+</div>
+</body>
+</html>

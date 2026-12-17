@@ -16,6 +16,7 @@ BNI **DragonFly チャプター**の定例会および **定例会回数に含�
 - **LTST ミーティング議事録** → `chapter_ltst_termNN_YYYYMMDD.md`（例: [11期 第2回 2026-09-10](chapter_ltst_term11_20260910.md)）。公式の進捗はプレジの [LTST情報まとめ](https://docs.google.com/spreadsheets/d/1ZthGRP71W1iL0fTsADK6Al9LZP_DrT-Ip54CZyoQSck/edit)（タブ LTSTMTG議事録）。Religo の `meetings` には入れない
 - **DragonFly 研究室（1toMany シリーズ）** → 本ディレクトリの [`chapter_dragonfly_lab.md`](chapter_dragonfly_lab.md) **1 ファイルに回ごとに追記**（`doc_type: chapter_lab`）。定例会の **回数に含めない**。Religo `meetings` への取込は未定
 - **期の方針** → 本ディレクトリの `chapter_termNN_policy_*.md`（例: [11期方針 2026-07-31](chapter_term11_policy_20260731.md)）
+- **役職どうしの運営打合せ** → `chapter_training_*` / `chapter_momentum_prep_*` 等（例: [書記×トレーニング担当 2026-12-03](chapter_training_funatsu_otake_20261203.md)、[モメンタム事前 2026-12-02](chapter_momentum_prep_20261202.md)）。定例会回数に含めない。Religo `meetings` 取込は原則しない
 - **11期運営思想（所信表明）** → [`docs/SSOT/DRAGONFLY_TERM11_OPERATING_PHILOSOPHY.md`](../../SSOT/DRAGONFLY_TERM11_OPERATING_PHILOSOPHY.md)（WM・Religo の判断前提）
 
 ### 定例会回数に含めないイベント（重要）

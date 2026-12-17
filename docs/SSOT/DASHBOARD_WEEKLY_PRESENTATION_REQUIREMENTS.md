@@ -2,7 +2,7 @@
 
 **Spec ID:** SPEC-004（[SSOT_REGISTRY.md](../02_specifications/SSOT_REGISTRY.md) 登録）  
 **ステータス:** active（**DASHBOARD-WEEKLY-P1** で主要実装：表示・API・DB カラム）  
-**最終更新:** 2026-09-12 11:04 JST（Phase 307 利用記録は例会後ボタン）  
+**最終更新:** 2026-11-17 10:27 JST（Phase 324 次廣 A〜E 本文を25秒に合わせて延長）  
 
 **目的:** Religo 管理画面の **Dashboard（`/`）** に、BNI チャプターにおける **ウィークリープレゼン（例: 25秒）の原稿** を表示し、例会前に **ログイン直後・ホームで確認・コピー**できるようにするための要件を一本化する。
 
@@ -178,5 +178,6 @@ Dashboard の役割は [DASHBOARD_DATA_SSOT.md §0](DASHBOARD_DATA_SSOT.md) に�
 | 2026-04-07 10:57 | 初版作成（要件整理・SPEC-004 登録用） |
 | 2026-04-07 | **DASHBOARD-WEEKLY-P1:** `members.weekly_presentation_body`・`GET /api/dashboard/weekly-presentation`・Dashboard カード・テスト・FIT_AND_GAP 追記。 |
 | 2026-05-17 22:07 | **Phase 119:** `members.start_dash_presentation_body`・Dashboard 原稿カードのタブ切替・スタートダッシュ60秒稿を追加。 |
+| 2026-11-17 10:27 | **Phase 324:** 次廣 A〜E の本文を147〜157字に伸ばす。シーダー再実行時は選択中パターンを維持する。 |
 | 2026-09-12 11:04 | **Phase 307:** 切替は表示のみ。利用記録は POST use（例会後のボタン）。 |
 | 2026-09-12 10:53 | **Phase 307:** ウィークリーパターン切替（JSON）と利用履歴テーブル。POST select。次廣 A〜E シード。 |

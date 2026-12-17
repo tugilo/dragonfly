@@ -2,7 +2,7 @@
 
 **SSOT（モック）:** `www/public/mock/religo-admin-mock-v2.html`（同一内容で religo-admin-mock2.html の可能性あり）  
 **対象:** Phase16B/16C 時点の管理画面実装（React Admin + MUI）  
-**比較:** モック http://localhost/mock/religo-admin-mock-v2.html#/members ／ 実装 http://localhost/admin#/members
+**比較:** モック http://localhost:86/mock/religo-admin-mock-v2.html#/members ／ 実装 http://localhost:86/admin#/members
 
 ---
 
