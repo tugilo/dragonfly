@@ -599,14 +599,15 @@ BNI アカデミー資料・受講用メモ（KeySkills 等）。教材 PDF と�
 | [AUTH_REGISTRATION_EMAIL_REQUIREMENTS.md](SSOT/AUTH_REGISTRATION_EMAIL_REQUIREMENTS.md) | **SPEC-011** — 初回アカウント登録（members.email 照合）の **確認コードメール送信**要件。本番 `.env` MAIL 設定前提・debug_code 抑止・送信失敗時の扱い。**active**／記録: Phase 147。 |
 | [ZOOM_ONETOONE_SYNC_REQUIREMENTS.md](SSOT/ZOOM_ONETOONE_SYNC_REQUIREMENTS.md) | **SPEC-012** — Zoom 連携による **1 to 1 の予定起票・実績時刻反映・要約取得・相手の手動正規化**の要件整理。Zoom を正の情報源に二重入力と時刻 TODO を削減。相手未登録は M7/M8（CSV 取込）・SPEC-008 を流用し人の確認必須。カレンダー連携は当面非採用。段階1（読取取込）→2（要約）→3（Webhook）。**active**（実装: Phase 152・189 で per-user app credentials）。 |
 | [ONETOONE_PREP_PROFILE_REQUIREMENTS.md](SSOT/ONETOONE_PREP_PROFILE_REQUIREMENTS.md) | **SPEC-013** — 1 to 1 事前準備。相手プロフィール（**PDF D&D / NCAS URL**）を 1to1 に添付・テキスト化し、**ユーザーごとの AI（BYO key・OpenAI 実装）**で原稿（基本プロフィール/共通点/リファーラル戦略/台本/次アクション）を生成→notes/メモ保存。Cursor のローカル md 作成を Religo サーバ上で再現。**active**（P1+P2・OpenAI）／記録: Phase 155。 |
-| [ONETOONE_REFERRAL_SUGGESTION_REQUIREMENTS.md](SSOT/ONETOONE_REFERRAL_SUGGESTION_REQUIREMENTS.md) | **SPEC-015** — 121 **リファーラル提案**（§1.0 BNI/COMMON §0.8 参照）。MVP 190–192 済。Phase F=横断・つなぎ手経由（195）。 |
+| [ONETOONE_REFERRAL_SUGGESTION_REQUIREMENTS.md](SSOT/ONETOONE_REFERRAL_SUGGESTION_REQUIREMENTS.md) | **SPEC-015** — 121 **リファーラル提案**。§3.4 実践シナリオ（他チャプター／ゲスト・COMMON §0.9）。MVP 190–192 済。 |
 | [CHAPTER_MEETING_REFERRAL_SUGGESTION_REQUIREMENTS.md](SSOT/CHAPTER_MEETING_REFERRAL_SUGGESTION_REQUIREMENTS.md) | **SPEC-016** — 定例会議事録からのリファーラル提案。Meetings 入口・`meeting_id` 付き登録。MVP 190–192 済。COMMON §0.8 同様。 |
 | [SONAE_REQUIREMENTS.md](SSOT/SONAE_REQUIREMENTS.md) | **SPEC-017** — SONAE 要件定義。Religo オプション・`sonae_*` DB・Member Roster Policy・JMAXML 9種・発報条件 UI・PoC L1/L2・将来の地域別回答義務。 |
 | [SONAE_WALL_BOUNCE_DECISIONS.md](SSOT/SONAE_WALL_BOUNCE_DECISIONS.md) | **SPEC-017 補足** — PoC 着手前の壁打ち合意事項（Religo/単体両対応、members sync、JMA、閾値 UI、将来拡張）。 |
 | [SONAE_IMPLEMENTATION_PLAN.md](SSOT/SONAE_IMPLEMENTATION_PLAN.md) | **SPEC-017 実装計画** — Religo 疎結合・tugilo Phase 244–252 ロードマップ（L1/L2・機能別分割）。 |
 | [SONAE_POC_RUNBOOK.md](SSOT/SONAE_POC_RUNBOOK.md) | **SPEC-017 PoC Runbook** — DragonFly 導入5ステップ実行手順・fixture JMA 運用・L1/L2 達成基準。Phase 252。 |
 | [SONAE_DEV_ENV_SETUP.md](SSOT/SONAE_DEV_ENV_SETUP.md) | **SPEC-017 開発環境手順** — religo-dev へのデプロイ・`db-replicate-prod-to-dev`・開発用 LINE（LIFF 不要）・L1/L2 検証の順序付き手順。 |
-| [REFERRAL_SUGGESTION_COMMON.md](SSOT/REFERRAL_SUGGESTION_COMMON.md) | **リファーラル提案 共通 SSOT**（SPEC-015/016）。§0 理想・§0.5 フライホイール・§0.7 共有同意・§0.8 つなぎ手きっかけ・§0.8.6 二経路（自己履歴/他者NW）・**§0.8.7 Givers Gain**。MVP 190–192 済 → [ロードマップ](process/phases/REFERRAL_SUGGESTION_PHASE_ROADMAP.md)。 |
+| [REFERRAL_SUGGESTION_COMMON.md](SSOT/REFERRAL_SUGGESTION_COMMON.md) | **リファーラル提案 共通 SSOT**（SPEC-015/016）。§0 理想・§0.5・§0.7・§0.8・**§0.9 実践シナリオ**（他チャプター→自章／ゲスト→紹介者経由・Phase 327）。MVP 190–192 済 → [ロードマップ](process/phases/REFERRAL_SUGGESTION_PHASE_ROADMAP.md)。 |
+| [FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md](SSOT/FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md) | **実践ルール vs 現行実装 Fit&Gap**（砂山 `#230`・紹介者除外・他チャプター／ゲスト）。Phase 327。実装は Phase 328 案。 |
 | [CONNECTION_PREPARATION_REQUIREMENTS.md](SSOT/CONNECTION_PREPARATION_REQUIREMENTS.md) | **SPEC-022** — つなぐ準備（候補行ごと「紹介文を作成」・A/B 手動指定・了承依頼/グループ投稿コピペ）。Phase 274 実装済み。 |
 | [FIT_AND_GAP_REFERRAL_SUGGESTION_SELF_CONNECTOR.md](SSOT/FIT_AND_GAP_REFERRAL_SUGGESTION_SELF_CONNECTOR.md) | **リファーラル提案の自己つなぎ手誤提案 Fit&Gap**。`via_connector` で requester 本人が connector になる Gap（海沼功 121 run #19）を、COMMON §0.8 / SPEC-015 / SPEC-016 / SPEC-022 と現行実装で比較。Phase 276 PLAN の根拠。 |
 | [CHAPTER_MINUTES_REQUIREMENTS.md](SSOT/CHAPTER_MINUTES_REQUIREMENTS.md) | **SPEC-014** — チャプター定例会議事録の DB 化。`meeting_minutes`（meetings 1:1）、Markdown file→DB 一方向、`dragonfly:import-chapter-minutes`、Meetings 閲覧。**active**／記録: Phase 180。 |
@@ -1075,6 +1076,9 @@ Phase 別の詳細な PLAN / WORKLOG / REPORT を置く場合は docs/process/ �
 | [phases/PHASE_326_ai_credential_reencrypt_fix_PLAN.md](process/phases/PHASE_326_ai_credential_reencrypt_fix_PLAN.md) | Phase 326（implement）: 復号不能 API キー再保存の 500 修正 PLAN。 |
 | [phases/PHASE_326_ai_credential_reencrypt_fix_WORKLOG.md](process/phases/PHASE_326_ai_credential_reencrypt_fix_WORKLOG.md) | Phase 326 WORKLOG。originalIsEquivalent の DecryptException が原因。 |
 | [phases/PHASE_326_ai_credential_reencrypt_fix_REPORT.md](process/phases/PHASE_326_ai_credential_reencrypt_fix_REPORT.md) | Phase 326 REPORT。develop merge `9e72a4d0`。main は後続。 |
+| [phases/PHASE_327_referral_suggestion_practice_ssot_PLAN.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_PLAN.md) | Phase 327（docs）: リファーラル提案を実践ルールに合わせて SSOT 改定 PLAN。 |
+| [phases/PHASE_327_referral_suggestion_practice_ssot_WORKLOG.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_WORKLOG.md) | Phase 327 WORKLOG。 |
+| [phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md) | Phase 327 REPORT。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_PLAN.md](process/phases/PHASE_323_onetoone_manual_registration_rule_PLAN.md) | Phase 323（docs・in_progress）: 1to1 の登録経路を Zoom 取込と手動登録の2つとし、ID の正を `one_to_ones.id` と明記。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_WORKLOG.md](process/phases/PHASE_323_onetoone_manual_registration_rule_WORKLOG.md) | Phase 323 WORKLOG（衝突しない仕組みの調査・ルール改訂の判断）。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_REPORT.md](process/phases/PHASE_323_onetoone_manual_registration_rule_REPORT.md) | Phase 323 REPORT（結果・ギャップ G1〜G6・Merge Evidence は commit 後）。 |
