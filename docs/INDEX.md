@@ -607,7 +607,7 @@ BNI アカデミー資料・受講用メモ（KeySkills 等）。教材 PDF と�
 | [SONAE_POC_RUNBOOK.md](SSOT/SONAE_POC_RUNBOOK.md) | **SPEC-017 PoC Runbook** — DragonFly 導入5ステップ実行手順・fixture JMA 運用・L1/L2 達成基準。Phase 252。 |
 | [SONAE_DEV_ENV_SETUP.md](SSOT/SONAE_DEV_ENV_SETUP.md) | **SPEC-017 開発環境手順** — religo-dev へのデプロイ・`db-replicate-prod-to-dev`・開発用 LINE（LIFF 不要）・L1/L2 検証の順序付き手順。 |
 | [REFERRAL_SUGGESTION_COMMON.md](SSOT/REFERRAL_SUGGESTION_COMMON.md) | **リファーラル提案 共通 SSOT**（SPEC-015/016）。§0 理想・§0.5・§0.7・§0.8・**§0.9 実践シナリオ**（他チャプター→自章／ゲスト→紹介者経由・Phase 327）。MVP 190–192 済 → [ロードマップ](process/phases/REFERRAL_SUGGESTION_PHASE_ROADMAP.md)。 |
-| [FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md](SSOT/FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md) | **実践ルール vs 現行実装 Fit&Gap**（砂山 `#230`・紹介者除外・他チャプター／ゲスト）。Phase 327。実装は Phase 328 案。 |
+| [FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md](SSOT/FIT_AND_GAP_REFERRAL_SUGGESTION_PRACTICE.md) | **実践ルール vs 現行実装 Fit&Gap**（砂山 `#230`・紹介者除外・他チャプター／ゲスト）。Phase 327 SSOT、**Phase 328 implement**（P0–P1 反映済み）。 |
 | [CONNECTION_PREPARATION_REQUIREMENTS.md](SSOT/CONNECTION_PREPARATION_REQUIREMENTS.md) | **SPEC-022** — つなぐ準備（候補行ごと「紹介文を作成」・A/B 手動指定・了承依頼/グループ投稿コピペ）。Phase 274 実装済み。 |
 | [FIT_AND_GAP_REFERRAL_SUGGESTION_SELF_CONNECTOR.md](SSOT/FIT_AND_GAP_REFERRAL_SUGGESTION_SELF_CONNECTOR.md) | **リファーラル提案の自己つなぎ手誤提案 Fit&Gap**。`via_connector` で requester 本人が connector になる Gap（海沼功 121 run #19）を、COMMON §0.8 / SPEC-015 / SPEC-016 / SPEC-022 と現行実装で比較。Phase 276 PLAN の根拠。 |
 | [CHAPTER_MINUTES_REQUIREMENTS.md](SSOT/CHAPTER_MINUTES_REQUIREMENTS.md) | **SPEC-014** — チャプター定例会議事録の DB 化。`meeting_minutes`（meetings 1:1）、Markdown file→DB 一方向、`dragonfly:import-chapter-minutes`、Meetings 閲覧。**active**／記録: Phase 180。 |
@@ -1079,6 +1079,11 @@ Phase 別の詳細な PLAN / WORKLOG / REPORT を置く場合は docs/process/ �
 | [phases/PHASE_327_referral_suggestion_practice_ssot_PLAN.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_PLAN.md) | Phase 327（docs）: リファーラル提案を実践ルールに合わせて SSOT 改定 PLAN。 |
 | [phases/PHASE_327_referral_suggestion_practice_ssot_WORKLOG.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_WORKLOG.md) | Phase 327 WORKLOG。 |
 | [phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md](process/phases/PHASE_327_referral_suggestion_practice_ssot_REPORT.md) | Phase 327 REPORT。develop merge `94234e92`。 |
+| [phases/PHASE_328_referral_suggestion_practice_implement_PLAN.md](process/phases/PHASE_328_referral_suggestion_practice_implement_PLAN.md) | Phase 328（implement）: リファーラル実践シナリオ PLAN。 |
+| [phases/PHASE_328_referral_suggestion_practice_implement_WORKLOG.md](process/phases/PHASE_328_referral_suggestion_practice_implement_WORKLOG.md) | Phase 328 WORKLOG。 |
+| [phases/PHASE_328_referral_suggestion_practice_implement_REPORT.md](process/phases/PHASE_328_referral_suggestion_practice_implement_REPORT.md) | Phase 328 REPORT（merge 待ち）。 |
+| [phases/PHASE_322_zoom_member_match_prefer_member_WORKLOG.md](process/phases/PHASE_322_zoom_member_match_prefer_member_WORKLOG.md) | Phase 322 WORKLOG（328 同梱実装）。 |
+| [phases/PHASE_322_zoom_member_match_prefer_member_REPORT.md](process/phases/PHASE_322_zoom_member_match_prefer_member_REPORT.md) | Phase 322 REPORT（merge 待ち）。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_PLAN.md](process/phases/PHASE_323_onetoone_manual_registration_rule_PLAN.md) | Phase 323（docs・in_progress）: 1to1 の登録経路を Zoom 取込と手動登録の2つとし、ID の正を `one_to_ones.id` と明記。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_WORKLOG.md](process/phases/PHASE_323_onetoone_manual_registration_rule_WORKLOG.md) | Phase 323 WORKLOG（衝突しない仕組みの調査・ルール改訂の判断）。 |
 | [phases/PHASE_323_onetoone_manual_registration_rule_REPORT.md](process/phases/PHASE_323_onetoone_manual_registration_rule_REPORT.md) | Phase 323 REPORT（結果・ギャップ G1〜G6・Merge Evidence は commit 後）。 |

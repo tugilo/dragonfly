@@ -320,12 +320,13 @@
 | 319 | デプロイ先のフロントビルド Node を nvm 22 系にする（Node.js 2026-10-21 セキュリティリリース対応） | refactor | completed | develop（merge `2274666540617d14119581ef4281e36beac6a4d5`） | 2026-10-24 |
 | 320 | 国宝社 v4 — 予定表 AI 三層・見積点検・AI 送信セキュリティ方針・運営保守・専門家ヒアリングシート回答の整合 | docs | in_progress | 作業ツリー未分離（commit 未・次廣判断） | 2026-10-26 |
 | 321 | members に退会日 `left_at` を追加（migration・Model・API `exclude_left`・DATA_MODEL） | implement | completed | develop（merge `27b87db511ff70d6faaf0065ca021cbf88be68ef`） | 2026-10-27 |
-| 322 | Zoom 取込の相手照合で入会後のメンバー行を優先（氏名の空白正規化・同名時の優先順位） | implement | planned | feature/phase322-zoom-member-match（未作成） | 2026-11-05 |
+| 322 | Zoom 取込の相手照合で入会後のメンバー行を優先（氏名の空白正規化・同名時の優先順位・ピッカーあいまい候補） | implement | completed | develop（merge `b30f176bdc729cc7ab22d3f943f27870a62b8b01`・328 同梱） | 2026-12-17 |
 | 323 | 1to1 の登録経路を Zoom 取込と手動登録の2つとし、ID の正を `one_to_ones.id` と明記（衝突しない仕組みの調査・ギャップ G1〜G6 記録） | docs | completed | develop（merge `1f872c1ab392bb5a819c56d53029670b0532dc51`） | 2026-11-06 |
 | 324 | ウィークリー稿 A〜E を25秒に合わせて少し長くする（147〜157字・シーダーは選択中パターンを維持・ローカル DB 反映） | implement | completed | develop（merge `69e8121db5895fc61424af514cce419323326016`） | 2026-12-17 |
 | 325 | 運営資産を DragonFly の Google アカウントで継承する計画（確定版 2026-12-05 11:36。次は 12/10 LTST） | docs | completed | develop（merge `69e8121db5895fc61424af514cce419323326016`・Drive 未変更） | 2026-12-17 |
 | 326 | 復号不能な AI/Zoom Secret の再保存 500 修正（replaceEncryptedAttribute） | implement | completed | develop（merge `9e72a4d0925e02fbc602b0a052ca43533df54378`） | 2026-12-17 |
 | 327 | リファーラル提案を実践ルールに合わせて SSOT 改定（COMMON §0.9・SPEC-015 §3.4） | docs | completed | develop（merge `94234e926cf180386075816d45923c0774c637f8`） | 2026-12-17 |
+| 328 | リファーラル実践シナリオ implement（§0.9 Normalizer・紹介者・AI・UI） | implement | completed | develop（merge `b30f176bdc729cc7ab22d3f943f27870a62b8b01`） | 2026-12-17 |
 
 ## Statusの値
 - planned     : PLAN作成済み、未着手

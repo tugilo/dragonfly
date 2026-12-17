@@ -138,6 +138,15 @@ Zoom 側の相手は **Religo `members` に登録されていない／表記が�
 - **氏名のみのマッチは誤りやすい**（同名・屋号ゆれ）。Zoom からメールが取れる場合は `members.email`（SPEC-010 / Phase 127）と突合する。
 - 新規作成を安易に行うと **重複 members** が増える。新規は人の明示操作のみ。
 
+### 5.5 自動照合の優先順位（Phase 322）
+
+`ZoomMemberResolver`（`ZoomMeetingSyncService` 経由）:
+
+1. **email** 完全一致（複数ヒット時は下記優先順位で 1 行）
+2. **氏名:** 前後 trim ＋全角／半角スペース除去後の一致（DB も同正規化で比較）
+3. **同名複数:** `type=member` かつ未退会（`left_at` null）を優先 → 同条件が複数なら **自動確定しない**（`match_status=unmatched`、手動・ピッカー）
+4. **ピッカー:** 空白正規化後の部分一致で候補表示（自動確定はしない）
+
 ---
 
 ## 6. Zoom API・認証（技術前提）

@@ -8,6 +8,7 @@ export const ONE_TO_ONE_DIRECTION_LABELS = {
     unclear: '不明',
     subject_should_meet: '主役が会うべきメンバー',
     via_connector: 'つなぎ手経由（社外）',
+    via_referrer_to_member: '紹介者経由（自章メンバー）',
 };
 
 export const CORPUS_SOURCE_LABELS = {
