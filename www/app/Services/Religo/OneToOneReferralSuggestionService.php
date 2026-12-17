@@ -82,12 +82,14 @@ class OneToOneReferralSuggestionService
 
         $rosterRows = $this->roster->rosterForWorkspace($oneToOne->workspace_id);
         $validIds = $this->roster->validMemberIds($rosterRows);
+        $practiceContext = $this->practiceContextForOneToOne($oneToOne, $rosterRows, []);
         $parsed = $this->normalizer->parseOneToOneSuggestions(
             $ai['raw'],
             $validIds,
             (int) $oneToOne->owner_member_id,
             (int) $oneToOne->target_member_id,
             false,
+            $practiceContext,
         );
 
         $run = DB::transaction(function () use ($oneToOne, $user, $digest, $charCount, $ai, $parsed) {
@@ -161,12 +163,14 @@ class OneToOneReferralSuggestionService
 
         $rosterRows = $this->roster->rosterForWorkspace($oneToOne->workspace_id);
         $validIds = $this->roster->validMemberIds($rosterRows);
+        $practiceContext = $this->practiceContextForOneToOne($oneToOne, $rosterRows, $pack['meta'] ?? []);
         $parsed = $this->normalizer->parseOneToOneSuggestions(
             $ai['raw'],
             $validIds,
             (int) $oneToOne->owner_member_id,
             (int) $oneToOne->target_member_id,
             true,
+            $practiceContext,
         );
 
         $run = DB::transaction(function () use ($oneToOne, $user, $notesDigest, $charCount, $ai, $parsed, $pack) {
@@ -328,6 +332,20 @@ class OneToOneReferralSuggestionService
         $suggestion->save();
 
         return $this->formatSuggestion($suggestion->fresh());
+    }
+
+    /**
+     * @param  list<array{id: int, name: string, category: string|null}>  $rosterRows
+     * @param  array<string, mixed>  $packMeta
+     * @return array<string, mixed>
+     */
+    private function practiceContextForOneToOne(OneToOne $oneToOne, array $rosterRows, array $packMeta): array
+    {
+        $resolved = ReferralOneToOneSubjectContext::resolve($oneToOne, $rosterRows);
+        $consentedCount = (int) ($packMeta['consented_owner_count'] ?? -1);
+        $resolved['peer_corpus_empty'] = $consentedCount === 0;
+
+        return $resolved;
     }
 
     public function assertGeneratable(OneToOne $oneToOne): void

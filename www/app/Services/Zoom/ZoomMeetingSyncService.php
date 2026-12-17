@@ -2,7 +2,6 @@
 
 namespace App\Services\Zoom;
 
-use App\Models\Member;
 use App\Models\User;
 use App\Models\ZoomAccount;
 use App\Models\ZoomMeetingImport;
@@ -24,6 +23,7 @@ class ZoomMeetingSyncService
     public function __construct(
         private ZoomApiClient $client,
         private ZoomOneToOneDetector $detector,
+        private ZoomMemberResolver $memberResolver,
     ) {}
 
     /**
@@ -228,7 +228,7 @@ class ZoomMeetingSyncService
         }
         $existing = $query->first();
 
-        [$matchedMemberId, $matchStatus] = $this->matchMember($data['counterpart_name'], $data['counterpart_email']);
+        [$matchedMemberId, $matchStatus] = $this->memberResolver->match($data['counterpart_name'], $data['counterpart_email']);
 
         $attributes = [
             'user_id' => $user->id,
@@ -269,29 +269,6 @@ class ZoomMeetingSyncService
         }
         $existing->fill($attributes);
         $existing->save();
-    }
-
-    /**
-     * @return array{0: ?int, 1: string} [matched_member_id, match_status]
-     */
-    private function matchMember(?string $name, ?string $email): array
-    {
-        if ($email !== null && $email !== '') {
-            $byEmail = Member::query()->where('email', $email)->first();
-            if ($byEmail !== null) {
-                return [$byEmail->id, 'matched'];
-            }
-        }
-        if ($name !== null && trim($name) !== '') {
-            $byName = Member::query()->where('name', trim($name))->first();
-            if ($byName !== null) {
-                return [$byName->id, 'matched'];
-            }
-
-            return [null, 'new'];
-        }
-
-        return [null, 'unmatched'];
     }
 
     private function parseDate(?string $value): ?Carbon

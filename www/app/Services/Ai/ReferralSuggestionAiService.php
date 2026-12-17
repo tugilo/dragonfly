@@ -6,6 +6,7 @@ use App\Models\Meeting;
 use App\Models\MeetingMinute;
 use App\Models\OneToOne;
 use App\Models\UserAiCredential;
+use App\Services\Religo\ReferralOneToOneSubjectContext;
 use App\Services\Religo\ReferralSuggestionMemberRoster;
 
 /**
@@ -74,9 +75,10 @@ TXT;
         string $relationshipPrompt,
         int $requesterMemberId,
     ): array {
-        $oneToOne->loadMissing(['ownerMember:id,name', 'targetMember:id,name']);
+        $oneToOne->loadMissing(['ownerMember:id,name', 'targetMember:id,name,type,workspace_id']);
         $generator = $this->factory->forCredential($credential);
         $rosterRows = $this->roster->rosterForWorkspace($oneToOne->workspace_id);
+        $subjectCtx = ReferralOneToOneSubjectContext::resolve($oneToOne, $rosterRows);
 
         $userPrompt = implode("\n", [
             $relationshipPrompt,
@@ -86,13 +88,24 @@ TXT;
             '',
             "依頼者 requester_member_id: {$requesterMemberId}",
             "121 相手 subject_member_id: ".(int) $oneToOne->target_member_id.'（'.$oneToOne->targetMember?->name.'）',
+            "121 subject 種別: {$subjectCtx['subject_kind']}",
+            $subjectCtx['referrer_member_id'] !== null
+                ? "紹介者 referrer_member_id: {$subjectCtx['referrer_member_id']}（候補の「会う相手」にしない。ゲスト経路では経由先）"
+                : '紹介者: 未特定（議事録から推定しないでよい）',
             '',
             self::EXTERNAL_ONLY_RULE,
+            '',
+            '【COMMON §0.9 実践】121 は相手（subject）中心に考える。',
+            '- 自章メンバー同士（home_chapter）: 社外ラベルと via_connector のみ。名簿メンバー同士の「会うべき」は禁止。',
+            '- 他章メンバー／ゲスト・ビジター（other_chapter / guest_or_visitor）: 自章メンバーを紹介先にしてよい。',
+            '  - direction=via_referrer_to_member または owner_to_target で suggested_to_member_id=自章メンバー。',
+            '  - from=紹介者（referrer_member_id が分かるとき）。紹介者を via_connector の connector にしない。',
+            '- 紹介者は「つなぐ相手」（会う相手）として提案しない。',
             '',
             '横断コーパスは **社外紹介・つなぎ手経由の発見**に使う（他者 121 に書かれた A の顧客・紹介希望など）。',
             '- via_connector: connector_member_id=A（requester 以外の章内メンバー）, suggested_to_member_id=依頼者, suggested_contact_label=B（必須）',
             '- 議事録に明示された社外紹介: direction=owner_to_target 等、suggested_to_label のみ（to_member_id は null）',
-            '- subject_should_meet / match_member_id / 名簿メンバー同士の紹介は出力しない',
+            '- subject_should_meet / match_member_id / 自章メンバー同士の紹介は出力しない',
         ]);
 
         $raw = $generator->generate($this->oneToOneRelationshipSystemPrompt(), $userPrompt, $credential->model);
@@ -206,9 +219,10 @@ TXT;
             '同章メンバー同士を紹介・つなぐ提案は禁止（定例会で既に接続済み）。',
             '応答は **有効な JSON オブジェクトのみ**。',
             'スキーマ:',
-            '{"suggestions":[{"direction":"owner_to_target|target_to_owner|mutual|unclear|via_connector","corpus_source":"self|member_network","summary":"...","rationale":"引用 121# / 定例会","quality_notes":[],"connector_member_id":null,"suggested_from_member_id":null,"suggested_to_member_id":null,"suggested_contact_label":null,"suggested_to_label":null,"source_one_to_one_id":null,"source_meeting_id":null,"confidence":"high|medium|low"}]}',
+            '{"suggestions":[{"direction":"owner_to_target|target_to_owner|mutual|unclear|via_connector|via_referrer_to_member","corpus_source":"self|member_network","summary":"...","rationale":"引用 121# / 定例会","quality_notes":[],"connector_member_id":null,"suggested_from_member_id":null,"suggested_to_member_id":null,"suggested_contact_label":null,"suggested_to_label":null,"source_one_to_one_id":null,"source_meeting_id":null,"confidence":"high|medium|low"}]}',
             'via_connector: corpus_source=member_network, connector_member_id + suggested_contact_label 必須, suggested_to_member_id=依頼者。',
-            'via_connector の connector_member_id は requester 以外の章内メンバー。requester 本人を connector にしない。',
+            'via_referrer_to_member: corpus_source=self, suggested_from_member_id=紹介者, suggested_to_member_id=自章メンバー（ゲスト／他章 121 のみ）。',
+            'via_connector の connector_member_id は requester 以外の章内メンバー。requester 本人・紹介者を connector にしない。',
             '社外紹介: suggested_to_member_id は null。suggested_to_label に紹介先像。',
             'Pack 内 introductions の既存 from→to は重複提案しない。',
         ]);

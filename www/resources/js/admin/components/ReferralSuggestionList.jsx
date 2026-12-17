@@ -195,6 +195,18 @@ function SuggestionRow({ suggestion, kind, onUpdated, notify, defaultIntroducedA
                                 : `メンバー #${suggestion.suggested_from_member_id} と 1 to 1`}
                         </Button>
                     ) : null}
+                    {suggestion.direction === 'via_referrer_to_member' && suggestion.suggested_from_member_id ? (
+                        <Button
+                            size="small"
+                            variant="outlined"
+                            color="secondary"
+                            component="a"
+                            href={`/one-to-ones/create?target_member_id=${suggestion.suggested_from_member_id}`}
+                            disabled={patching}
+                        >
+                            {connectorLabel ? `紹介者に依頼（${connectorLabel} さんと 1 to 1）` : '紹介者に依頼（1 to 1）'}
+                        </Button>
+                    ) : null}
                     <Button
                         size="small"
                         variant="outlined"
